@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FDF7E7">
+<title>빵그라미 홈페이지</title>
+<style>
+  :root{
+    --cream:#FDF7E7;
+    --cream-2:#FAF0D7;
+    --card:#FFFDF7;
+    --terra:#B34736;
+    --terra-d:#8E3427;
+    --terra-soft:#F3DCCF;
+    --ink:#2C1E18;
+    --ink-soft:#6E564A;
+    --line:#EADCC0;
+    --shadow:0 10px 24px -14px rgba(70,36,24,.45);
+    --radius:18px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{
+    -webkit-text-size-adjust:100%;
+    font-size:calc(100vw / 390 * 16);
+    scroll-behavior:smooth;
+  }
+  @media (min-width:720px){
+    html{font-size:16px}
+  }
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:1rem;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-x:hidden;
+    /* fixed CTA bar height + home indicator */
+    padding-bottom:calc(5.25rem + env(safe-area-inset-bottom));
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:-.02em;margin:0}
+
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 1.25rem}
+
+  /* ---------- header ---------- */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    padding:1rem 1.25rem .625rem;max-width:1080px;margin:0 auto;
+  }
+  .brandmark{display:flex;align-items:center;gap:.56rem;min-width:0}
+  .brandmark svg{flex:none;width:2.125rem;height:2.125rem}
+  .brandmark b{font-family:Jua,sans-serif;font-weight:400;font-size:1.1875rem;letter-spacing:-.01em}
+  .brandmark span{font-size:.6875rem;color:var(--ink-soft);letter-spacing:.06em;display:block;line-height:1.2;margin-top:.125rem}
+  .top a.call{
+    flex:none;display:inline-flex;align-items:center;gap:.375rem;
+    background:var(--card);border:1px solid var(--line);color:var(--terra-d);
+    padding:.5rem .8125rem;border-radius:999px;font-size:.8125rem;font-weight:700;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:.375rem 0 .5rem;text-align:center}
+  .hero-grid{display:grid;gap:1.375rem;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--terra-d);
+    background:var(--terra-soft);border-radius:999px;padding:.375rem .75rem;
+  }
+  .hero h1{
+    font-size:4rem;line-height:1.02;margin:.875rem 0 .25rem;
+    color:var(--terra-d);
+  }
+  .hero .sub{
+    font-size:.91rem;line-height:1.68;color:var(--ink);margin:0 auto;
+    word-break:keep-all;
+  }
+  .hero .sub b{color:var(--terra-d)}
+  .nodough{display:flex;flex-wrap:wrap;justify-content:center;gap:.4375rem;margin:1rem 0 0;padding:0;list-style:none}
+  .nodough li{
+    font-size:.78rem;font-weight:700;color:var(--ink-soft);
+    border:1px dashed var(--line);border-radius:999px;padding:.3125rem .6875rem;background:var(--card);
+  }
+  .nodough li em{font-style:normal;color:var(--terra);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.625rem;margin-top:1.375rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:3.25rem;padding:0 1.375rem;border-radius:.875rem;font-weight:700;font-size:.96875rem;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--terra);color:#fff;box-shadow:0 10px 20px -12px rgba(142,52,39,.9)}
+  .btn-ghost{background:var(--card);color:var(--terra-d);border:1.5px solid var(--terra);}
+  .hero-photo{position:relative}
+  .hero-photo img{
+    width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 46%;
+    border-radius:26px;box-shadow:var(--shadow);
+  }
+  .stamp{
+    position:absolute;right:12px;bottom:12px;
+    width:92px;height:92px;border-radius:50%;
+    background:var(--terra);color:#FFF6E3;
+    display:grid;place-content:center;text-align:center;
+    font-family:Jua,sans-serif;font-size:12.5px;line-height:1.25;
+    transform:rotate(-8deg);box-shadow:0 8px 18px -8px rgba(70,36,24,.6);
+    border:2px dashed rgba(255,246,227,.55);
+  }
+  .stamp b{display:block;font-size:16px;font-weight:400}
+
+  /* ---------- ribbon ---------- */
+  .ribbon{
+    margin:26px 0 0;background:var(--terra-d);color:#FBEFD9;
+  }
+  .ribbon .wrap{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.375rem .75rem;
+    padding:.6875rem 1.25rem;font-family:Jua,sans-serif;font-size:.875rem;letter-spacing:.02em;
+  }
+  .ribbon span{white-space:nowrap}
+  .ribbon i{font-style:normal;opacity:.55}
+
+  /* ---------- section frame ---------- */
+  section{padding:2.875rem 0 0}
+  .sec-head{margin-bottom:1.25rem;text-align:center}
+  .sec-head .kicker{
+    font-size:.75rem;font-weight:800;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;
+  }
+  .sec-head h2{font-size:1.875rem;line-height:1.2;margin:.375rem 0 0}
+  .sec-head p{margin:.5rem 0 0;color:var(--ink-soft);font-size:.90625rem;word-break:keep-all}
+
+  /* ---------- menu ---------- */
+  .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem}
+  .menu-card{
+    min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;text-align:center;box-shadow:0 6px 16px -14px rgba(70,36,24,.5);
+    display:flex;flex-direction:column;
+  }
+  .menu-card .ph{display:block;position:relative;overflow:hidden;background:var(--cream-2);aspect-ratio:4/3;width:100%}
+  .menu-card img{
+    width:100%;height:100%;object-fit:cover;object-position:center 52%;
+    transition:transform .35s ease;
+  }
+  .menu-card:active img{transform:scale(1.04)}
+  .menu-card .zoom{
+    position:absolute;right:.5rem;bottom:.5rem;width:1.75rem;height:1.75rem;border-radius:50%;
+    background:rgba(44,30,24,.55);color:#fff;display:grid;place-content:center;font-size:.8125rem;
+    backdrop-filter:blur(2px);
+  }
+  .menu-card .txt{display:block;padding:.6875rem .5rem .8125rem}
+  .menu-card .name{font-family:Jua,sans-serif;font-size:1.1875rem;line-height:1.2;display:block}
+  .menu-card .desc{font-size:.68rem;color:var(--ink-soft);display:block;margin-top:.25rem;letter-spacing:-.025em;line-height:1.42;word-break:keep-all}
+  .menu-note{
+    display:flex;gap:.5625rem;align-items:center;justify-content:center;text-align:center;margin:1rem 0 0;padding:.8125rem .9375rem;
+    background:var(--cream-2);border-radius:.875rem;font-size:.8125rem;color:var(--ink-soft);line-height:1.55;
+  }
+  .menu-note b{color:var(--terra-d)}
+
+  /* ---------- gluten-free ---------- */
+  .facts{background:var(--cream-2);margin-top:46px;padding:40px 0 44px;border-radius:32px 32px 0 0}
+  .fact-grid{display:grid;gap:12px;margin-top:4px}
+  .fact{
+    display:flex;gap:13px;align-items:flex-start;background:var(--card);
+    border-radius:16px;padding:15px 16px;border:1px solid var(--line);
+  }
+  .fact .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--terra-soft);display:grid;place-content:center}
+  .fact b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px;line-height:1.3}
+  .fact span{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px;line-height:1.5}
+
+  /* ---------- catering ---------- */
+  .catering-card{
+    margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .catering-card > img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:center 55%}
+  .catering-body{padding:1.375rem 1.25rem 1.5rem;text-align:center}
+  .catering-body h2{font-size:1.75rem;line-height:1.22}
+  .catering-body .lead{margin:.5625rem 0 0;font-size:.90625rem;color:var(--ink-soft);word-break:keep-all}
+  .cat-list{list-style:none;margin:1.125rem auto 0;padding:0;display:inline-grid;gap:.625rem;text-align:left}
+  .cat-list li{display:flex;gap:.55rem;align-items:flex-start;font-size:.84rem;line-height:1.5}
+  .cat-list .dot{
+    flex:none;margin-top:.44rem;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--terra);
+  }
+  .cat-list b{font-weight:700}
+  .catering-badge{
+    display:inline-flex;align-items:center;gap:.375rem;
+    margin:0 0 .625rem;padding:.35rem .75rem;border-radius:999px;
+    background:var(--terra-soft);color:var(--terra-d);font-size:.75rem;font-weight:800;
+  }
+  .reviews{margin-top:2.875rem}
+  .review-grid{display:grid;gap:.75rem}
+  .review-card{
+    background:var(--card);border:1px solid var(--line);border-radius:1.125rem;
+    padding:1.125rem 1rem;text-align:center;
+    box-shadow:0 6px 16px -14px rgba(70,36,24,.4);
+  }
+  .review-src{
+    display:inline-block;font-size:.7rem;font-weight:800;color:var(--terra-d);
+    background:var(--terra-soft);border-radius:999px;padding:.22rem .625rem;margin-bottom:.5rem;
+  }
+  .review-q{margin:0;font-size:.875rem;line-height:1.58;color:var(--ink);font-weight:600;word-break:keep-all}
+  .tax{
+    margin:18px 0 0;padding:14px 15px;border-radius:14px;background:var(--terra-soft);
+    font-size:13px;line-height:1.6;color:#5C2A20;
+  }
+  .tax b{color:var(--terra-d)}
+  .catering-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .catering-cta .btn{flex:1 1 180px}
+
+  /* ---------- store ---------- */
+  .store{display:grid;gap:14px}
+  .store-card{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem;text-align:center}
+  .store-card h3{font-size:1.0625rem;margin:0 0 .625rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+  .store-card h3 .pin{width:1.375rem;height:1.375rem;border-radius:.4375rem;background:var(--terra-soft);display:grid;place-content:center;font-size:.6875rem}
+  .addr{font-size:.90625rem;line-height:1.6;margin:0}
+  .addr small{display:block;color:var(--ink-soft);font-size:.78rem;margin-top:.25rem;line-height:1.5}
+  .hours{list-style:none;margin:0;padding:0;font-size:.875rem}
+  .hours li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .hours li:last-child{border-bottom:0}
+  .hours .k{color:var(--ink-soft)}
+  .hours .v{font-weight:700;font-variant-numeric:tabular-nums}
+  .hours li.closed .v{color:var(--terra)}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px}
+  .contact-btn{
+    display:flex;flex-direction:column;gap:2px;justify-content:center;align-items:center;text-align:center;
+    min-height:66px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);
+    background:var(--cream);min-width:0;
+  }
+  .contact-btn .t{font-size:11px;color:var(--ink-soft);letter-spacing:.03em}
+  .contact-btn .n{font-size:14.5px;font-weight:800;color:var(--terra-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .contact-btn.primary{background:var(--terra);border-color:var(--terra)}
+  .contact-btn.primary .t{color:#F8E2D4}
+  .contact-btn.primary .n{color:#fff}
+  .delivery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.25rem}
+  .deliv-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1875rem;
+    min-height:3.75rem;padding:.625rem .375rem;border-radius:.875rem;
+    border:1px solid var(--line);background:var(--cream);min-width:0;text-align:center;
+  }
+  .deliv-btn .n{font-size:.8125rem;font-weight:800;color:var(--terra-d);white-space:nowrap}
+  .deliv-btn .t{font-size:.66rem;color:var(--ink-soft);white-space:nowrap}
+
+  /* ---------- closing / footer ---------- */
+  .closing{
+    margin-top:2.875rem;padding:2.375rem 0 2.125rem;background:var(--terra);color:#FDF1DF;text-align:center;
+    border-radius:2rem 2rem 0 0;
+  }
+  .closing h2{font-size:1.625rem;line-height:1.3;color:#fff}
+  .closing p{margin:.625rem auto 0;max-width:30em;font-size:.875rem;color:#FBE3D3;word-break:keep-all}
+  .closing .btn{margin-top:1.25rem;background:#FFF6E3;color:var(--terra-d)}
+  footer{padding:1.375rem 0 1.875rem;background:var(--terra);color:#F0C9B8;font-size:.72rem;line-height:1.8;text-align:center}
+  footer b{color:#FFF6E3;font-weight:700}
+  footer .sep{opacity:.5;margin:0 6px}
+
+  /* ---------- fixed CTA ---------- */
+  .cta-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(253,247,231,.94);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .cta-inner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;max-width:520px;margin:0 auto}
+  .cta-btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;border-radius:13px;font-size:14px;font-weight:800;
+    background:var(--card);border:1px solid var(--line);color:var(--ink);
+  }
+  .cta-btn.main{background:var(--terra);border-color:var(--terra);color:#fff}
+  .cta-btn svg{flex:none}
+
+  /* ---------- lightbox ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:80;display:none;
+    background:rgba(28,18,14,.9);
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .lb.open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .lb img{
+    width:100%;max-width:640px;max-height:74vh;object-fit:contain;
+    border-radius:14px;background:#241714;
+  }
+  .lb .cap{color:#FBEFD9;font-family:Jua,sans-serif;font-size:19px;text-align:center}
+  .lb .cap small{display:block;font-family:Pretendard,sans-serif;font-size:12.5px;color:#CBB2A5;margin-top:2px}
+  .lb .close{
+    position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;
+    width:40px;height:40px;border-radius:50%;background:rgba(255,246,227,.16);color:#FFF6E3;
+    font-size:20px;display:grid;place-content:center;
+  }
+
+  /* ---------- wide screens ---------- */
+  @media (min-width:720px){
+    .review-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .hero{padding-top:14px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}
+    .hero-photo img{aspect-ratio:4/5;border-radius:30px}
+    .stamp{width:108px;height:108px;font-size:14px;right:-10px;bottom:-6px}
+    .stamp b{font-size:19px}
+    section{padding-top:64px}
+    .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .fact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .catering-card{display:grid;grid-template-columns:1.02fr 1fr;align-items:stretch;margin-top:4px}
+    .catering-card > img{height:100%;aspect-ratio:auto;min-height:340px}
+    .catering-body{padding:32px 30px}
+    .store{grid-template-columns:1fr 1fr}
+    .contact-grid{margin-top:4px}
+    .closing{margin-top:64px;padding:56px 0 48px}
+  }
+  @media (min-width:960px){
+    .hero h1{font-size:84px}
+    .cta-bar{display:none}
+    body{padding-bottom:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+    html{scroll-behavior:auto !important}
+  }
+  html{scroll-behavior:smooth}
+  #catering,#store,#menu{scroll-margin-top:18px}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:8px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;
+    transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    background:rgba(44,30,24,.94);color:#FDF1DF;font-size:13px;font-weight:600;
+    padding:11px 16px;border-radius:999px;white-space:nowrap;max-width:calc(100% - 32px);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:960px){ .toast{bottom:24px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandmark">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <circle cx="9" cy="17" r="4.6" fill="#B34736"/>
+      <circle cx="17.4" cy="17" r="4.6" fill="#C9634F"/>
+      <circle cx="25.8" cy="17" r="4.6" fill="#E0A08C"/>
+      <rect x="27" y="15.9" width="7" height="2.2" rx="1.1" fill="#8E3427"/>
+    </svg>
+    <div>
+      <b>빵그라미</b>
+      <span>GLUTEN FREE · 논현동</span>
+    </div>
+  </div>
+  <a class="call" href="tel:05053659999" aria-label="빵그라미로 전화 걸기">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    0505-365-9999
+  </a>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+        논현동 · 글루텐프리 디저트 카페
+      </p>
+      <h1>빵그라미</h1>
+      <p class="sub">
+        쌀가루·타피오카로 구워낸 <b>겉바속쫀</b> 글루텐프리 디저트<br>
+        매일 매장에서 굽습니다. 포장·배달·단체주문 모두 가능해요.
+      </p>
+      <ul class="nodough">
+        <li><em>밀가루</em> 없이</li>
+        <li><em>우유</em> 없이</li>
+        <li><em>계란</em> 없이</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:05053659999">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          전화로 문의
+        </a>
+        <a class="btn btn-ghost" href="#catering">단체주문 상담</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="images/hero.jpg" alt="빵그라미 글루텐프리 디저트 모듬" width="1024" height="1024">
+      <div class="stamp" aria-hidden="true"><span>GLUTEN<b>FREE</b></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ribbon">
+  <div class="wrap">
+    <span>겉바속쫀 글루텐프리</span><i>·</i>
+    <span>8가지 맛</span><i>·</i>
+    <span>매일 굽는 글루텐프리</span><i>·</i>
+    <span>기업행사 출장 · 단체주문</span>
+  </div>
+</div>
+
+<!-- ================= MENU ================= -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">MENU</p>
+      <h2>대표 메뉴 8종</h2>
+      <p>원하시는 맛으로 낱개부터 세트까지 골라 담아 보세요.</p>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <button class="menu-card" type="button" data-name="단팥" data-img="images/menu-redbean.jpg" data-desc="달콤한 단팥에 고소한 해바라기씨">
+        <span class="ph"><img src="images/menu-redbean.jpg" alt="단팥 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">단팥</span><span class="desc">달콤한 단팥에<br>고소한 해바라기씨</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="슈크림" data-img="images/menu-custard.jpg" data-desc="입안 가득 부드러운 커스터드 크림">
+        <span class="ph"><img src="images/menu-custard.jpg" alt="슈크림 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">슈크림</span><span class="desc">입안 가득 부드러운<br>커스터드 크림</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="소시지" data-img="images/menu-sausage.jpg" data-desc="쫀쫀한 빵과 만나는 가득 찬 통소시지">
+        <span class="ph"><img src="images/menu-sausage.jpg" alt="소시지 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">소시지</span><span class="desc">쫀쫀한 빵과 만나는<br>가득 찬 통소시지</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="피자" data-img="images/menu-pizza.jpg" data-desc="페퍼로니·스위트콘·올리브, 토마토 소스의 조합">
+        <span class="ph"><img src="images/menu-pizza.jpg" alt="피자 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">피자</span><span class="desc">페퍼로니·스위트콘·올리브<br>토마토 소스의 조합</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="치즈" data-img="images/menu-cheese.jpg" data-desc="쭈욱 늘어나 고소한 모짜렐라">
+        <span class="ph"><img src="images/menu-cheese.jpg" alt="치즈 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">치즈</span><span class="desc">쭈욱 늘어나<br>고소한 모짜렐라</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="초코" data-img="images/menu-choco.jpg" data-desc="진한 프리미엄 가나슈, 고소하게 볶은 땅콩분태">
+        <span class="ph"><img src="images/menu-choco.jpg" alt="초코 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">초코</span><span class="desc">진한 프리미엄 가나슈<br>고소하게 볶은 땅콩분태</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="미니에그" data-img="images/menu-miniegg.jpg" data-desc="정성가득한 맛간장에 조려진 메추리알 세 알">
+        <span class="ph"><img src="images/menu-miniegg.jpg" alt="미니에그 빵그라미" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">미니에그</span><span class="desc">정성가득한 맛간장에<br>조려진 메추리알 세 알</span></span>
+      </button>
+      <button class="menu-card" type="button" data-name="불닭" data-img="images/menu-buldak.jpg" data-desc="원조처럼 화끈하고 매콤달콤 당기는 불닭">
+        <span class="ph"><img src="images/menu-buldak.jpg" alt="불닭 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
+        <span class="txt"><span class="name">불닭</span><span class="desc">원조처럼 화끈하고<br>매콤달콤 당기는 불닭</span></span>
+      </button>
+    </div>
+
+    <p class="menu-note">
+      <span aria-hidden="true">💡</span>
+      <span><b>사진을 누르면 크게 볼 수 있어요.</b> 가격과 재료, 알레르기 정보는 매장으로 문의해 주세요.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= GLUTEN FREE ================= -->
+<section class="facts">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">WHY</p>
+      <h2>빵인데, 밀가루가 없어요</h2>
+      <p>속 편하게 먹는 글루텐프리 간식. 반죽부터 매장에서 만듭니다.</p>
+    </div>
+    <div class="fact-grid">
+      <div class="fact">
+        <span class="ic" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E3427" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v18M7 6.5c0-1 1-1.5 2.5-1.5M17 17.5c0 1-1 1.5-2.5 1.5"/><path d="M4.5 8.5 19.5 5M4.5 15.5 19.5 12"/></svg>
+        </span>
+        <div><b>쌀가루 반죽</b><span>밀가루 대신 쌀가루로 반죽해요.</span></div>
+      </div>
+      <div class="fact">
+        <span class="ic" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E3427" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="9" r="3.2"/><circle cx="15.5" cy="14" r="3.2"/><circle cx="7" cy="16.5" r="2.2"/></svg>
+        </span>
+        <div><b>타피오카 전분</b><span>겉은 바삭, 속은 쫀쫀한 식감을 만듭니다.</span></div>
+      </div>
+      <div class="fact">
+        <span class="ic" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E3427" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.7-7-10a7 7 0 0 1 14 0c0 5.3-7 10-7 10Z"/><path d="m9 11 2 2 4-4"/></svg>
+        </span>
+        <div><b>우유·계란 없이</b><span>부담 없이, 속 편한 간식이에요.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATERING ================= -->
+<section id="catering">
+  <div class="wrap">
+    <div class="catering-card">
+      <img src="images/catering.jpg" alt="나무 테이블 위 접시에 담긴 빵그라미 디저트 세트" width="1024" height="1024" loading="lazy">
+      <div class="catering-body">
+        <p class="kicker" style="font-size:12px;font-weight:800;color:var(--terra);letter-spacing:.14em;margin:0 0 6px">CATERING · B2B</p>
+        <span class="catering-badge">✨ 최근 기업 나눔행사 · 2시간 300인분 현장 조리</span>
+        <h2>기업행사 출장 · 단체주문</h2>
+        <p class="lead">세미나 다과, 사내 복지 간식, 행사 답례품까지.<br>행사장에서 바로 구워 드립니다.</p>
+        <ul class="cat-list">
+          <li><span class="dot"></span><span><b>기업 복지 · 세미나 다과</b> — 회의·워크숍 간식</span></li>
+          <li><span class="dot"></span><span><b>현장 출장 조리</b> — 행사장 내 직접 굽는 디저트</span></li>
+          <li><span class="dot"></span><span><b>답례품 · 선물 포장</b> — 맞춤 개별·세트 포장</span></li>
+          <li><span class="dot"></span><span><b>일반과세자</b> — 세금계산서 · 견적서 발급</span></li>
+        </ul>
+        <p class="tax"><b>시간과 수량은 협의해서 맞춰 드려요.</b><br>날짜·인원·예산을 알려 주시면 맞춤 견적을 드립니다.<br>최소 수량과 출장 가능 지역은 전화로 문의해 주세요.</p>
+        <div class="catering-cta">
+          <a class="btn btn-primary" href="tel:05053659999">전화로 상담</a>
+          <a class="btn btn-ghost" href="sms:05053659999">문자로 문의</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">REVIEWS · ★ 5.0</p>
+      <h2>실제 손님들의 한 줄</h2>
+      <p>배달·포장·선물까지, 직접 드셔 보신 분들의 후기예요.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review-card">
+        <span class="review-src">쿠팡이츠 실제 후기 · 개인</span>
+        <p class="review-q">“이색적이고 맛있어요!<br>글루텐프리라 자주 시켜 먹을 것 같아요”</p>
+      </article>
+      <article class="review-card">
+        <span class="review-src">배달의민족 실제 후기 · 회사 간식</span>
+        <p class="review-q">“회의하면서 먹기 정말<br>딱 좋은 간식이었어요”</p>
+      </article>
+      <article class="review-card">
+        <span class="review-src">네이버 실제 후기 · 포장·선물</span>
+        <p class="review-q">“딱 맞는 종이포장지에 쏙쏙<br>선물용으로도 너무 좋아요”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORE ================= -->
+<section id="store">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">VISIT</p>
+      <h2>매장 안내 &amp; 문의</h2>
+      <p>홀 없이 포장·배달로 운영하는 매장이에요.<br>오시기 전 전화 주시면 바로 구워 둘게요.</p>
+    </div>
+
+    <div class="store">
+      <div class="store-card">
+        <h3><span class="pin" aria-hidden="true">📍</span> 오시는 길</h3>
+        <p class="addr">
+          서울 강남구 강남대로122길 50, 102호
+          <small>논현초등학교 정문 바로 맞은편<br>신분당선 논현역 3번 출구 521m</small>
+        </p>
+        <a class="btn btn-ghost" style="margin-top:14px;min-height:48px;font-size:14px" href="https://m.place.naver.com/restaurant/2010324366/home">네이버 플레이스에서 보기</a>
+      </div>
+
+      <div class="store-card">
+        <h3><span class="pin" aria-hidden="true">🕒</span> 영업시간</h3>
+        <ul class="hours">
+          <li><span class="k">평일</span><span class="v">15:00 ~ 02:00</span></li>
+          <li><span class="k">토요일</span><span class="v">15:00 ~ 22:00</span></li>
+          <li class="closed"><span class="k">일요일</span><span class="v">휴무</span></li>
+        </ul>
+      </div>
+
+      <div class="store-card" style="grid-column:1/-1">
+        <h3><span class="pin" aria-hidden="true">💬</span> 문의</h3>
+        <div class="contact-grid">
+          <a class="contact-btn primary" style="grid-column:1/-1" href="tel:05053659999">
+            <span class="t">전화 / 문자 가능</span><span class="n">0505-365-9999</span>
+          </a>
+          <a class="contact-btn" href="https://m.place.naver.com/restaurant/2010324366/home">
+            <span class="t">네이버 플레이스</span><span class="n">빵그라미 플레이스</span>
+          </a>
+          <a class="contact-btn" href="https://instagram.com/bbanggrammy">
+            <span class="t">인스타 DM</span><span class="n">@bbanggrammy</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="store-card" style="grid-column:1/-1">
+        <h3><span class="pin" aria-hidden="true">🛵</span> 배달앱 주문</h3>
+        <div class="delivery-grid">
+          <a class="deliv-btn" href="https://s.baemin.com/ny000KUaqVTtP">
+            <span class="n">배달의민족</span><span class="t">바로 주문</span>
+          </a>
+          <a class="deliv-btn" href="https://web.coupangeats.com/share?storeId=1031052&dishId&key=57fe6ade-a580-4aac-bff8-6c3bcf5cbd5a">
+            <span class="n">쿠팡이츠</span><span class="t">바로 주문</span>
+          </a>
+          <a class="deliv-btn" href="https://ws.yogiyo.co.kr/5ciwo4o">
+            <span class="n">요기요</span><span class="t">바로 주문</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing" style="padding-top:38px">
+  <div class="wrap">
+    <h2>단체 간식, 한 번에 상담하세요</h2>
+    <p>기업행사 · 세미나 · 답례품<br>날짜와 인원만 알려 주시면 바로 견적 드립니다.</p>
+    <a class="btn" href="tel:05053659999">0505-365-9999 전화하기</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>빵그라미</b><span class="sep">|</span>논현동 글루텐프리 디저트<br>
+    서울 강남구 강남대로122길 50, 102호<span class="sep">|</span>0505-365-9999<br>
+    평일 15:00–02:00 · 토 15:00–22:00 · 일 휴무
+  </div>
+</footer>
+
+<!-- ================= FIXED CTA (mobile) ================= -->
+<nav class="cta-bar" aria-label="빠른 문의">
+  <div class="cta-inner">
+    <a class="cta-btn main" href="tel:05053659999">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      전화
+    </a>
+    <a class="cta-btn" href="sms:05053659999">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.4-.6L3 21l1.7-4.2A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg>
+      문자
+    </a>
+    <a class="cta-btn" href="https://instagram.com/bbanggrammy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      인스타
+    </a>
+  </div>
+</nav>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="메뉴 사진 크게 보기" hidden>
+  <button class="close" id="lbClose" type="button" aria-label="닫기">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* 문자 링크: 문자 앱이 열리지 않는 화면에서도 번호를 확인할 수 있게 안내 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  document.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
+    a.addEventListener('click', function () { toast('0505-365-9999 로 문자 주세요'); });
+  });
+  var grid = document.getElementById('menuGrid');
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbClose = document.getElementById('lbClose');
+  var lastFocus = null;
+  var scrollY = 0;
+
+  function open(card) {
+    lastFocus = card;
+    scrollY = window.scrollY || window.pageYOffset || 0;
+    lbImg.src = card.getAttribute('data-img');
+    lbImg.alt = card.getAttribute('data-name') + ' 빵그라미 크게 보기';
+    lbCap.innerHTML = '';
+    var n = document.createElement('span');
+    n.textContent = card.getAttribute('data-name');
+    var d = document.createElement('small');
+    d.textContent = card.getAttribute('data-desc') + ' · 글루텐프리';
+    lbCap.appendChild(n);
+    lbCap.appendChild(d);
+    lb.hidden = false;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.width = '100%';
+    document.body.style.top = (-scrollY) + 'px';
+    lbClose.focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.width = '';
+    document.body.style.top = '';
+    window.scrollTo(0, scrollY);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  grid.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.menu-card') : null;
+    if (card) open(card);
+  });
+
+  lbClose.addEventListener('click', close);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+})();
+</script>
+</body>
+</html>
