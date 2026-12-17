@@ -1793,12 +1793,18 @@
     return 'KR';
   }
 
-  /* ---------- 언어 적용 ---------- */
+  /* 언어 적용 */
   function applyLang(code) {
     if (!I18N[code]) code = 'ko';
     var d = I18N[code];
     current = code;
     currentDict = d;
+    try {
+      var u = new URL(window.location.href);
+      if (code === 'ko') u.searchParams.delete('lang');
+      else u.searchParams.set('lang', code);
+      window.history.replaceState(null, '', u.toString());
+    } catch (e) {}
 
     document.documentElement.setAttribute('lang', code);
     document.title = d.doc_title;
@@ -1876,8 +1882,13 @@
     if (e.key === 'Escape' && !langMenu.hidden) closeMenu(true);
   });
 
-  /* 기본 시작 언어는 항상 한국어 */
-  applyLang('ko');
+  /* URL ?lang= 파라미터 지원 (없으면 기본 한국어) */
+  var initLang = 'ko';
+  try {
+    var qLang = new URLSearchParams(window.location.search).get('lang');
+    if (qLang && I18N[qLang]) initLang = qLang;
+  } catch (e) {}
+  applyLang(initLang);
 
   /* ============================================================
      문자 링크 안내 · 메뉴 사진 라이트박스
