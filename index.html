@@ -38,7 +38,7 @@
   body{
     background:var(--cream);
     color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","PingFang SC","Noto Sans SC","PingFang TC","Noto Sans TC","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;
     font-size:1rem;
     line-height:1.65;
     letter-spacing:-.01em;
@@ -50,24 +50,66 @@
   img{display:block;max-width:100%;height:auto}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-  h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:-.02em;margin:0}
+  h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Noto Sans JP","PingFang SC","Noto Sans SC","Noto Sans Thai",sans-serif;font-weight:400;letter-spacing:-.02em;margin:0}
 
   .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 1.25rem}
 
   /* ---------- header ---------- */
   .top{
-    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-    padding:1rem 1.25rem .625rem;max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:.4375rem;
+    padding:.875rem .9375rem .5rem;max-width:1080px;margin:0 auto;
   }
-  .brandmark{display:flex;align-items:center;gap:.56rem;min-width:0}
-  .brandmark svg{flex:none;width:2.125rem;height:2.125rem}
-  .brandmark b{font-family:Jua,sans-serif;font-weight:400;font-size:1.1875rem;letter-spacing:-.01em}
-  .brandmark span{font-size:.6875rem;color:var(--ink-soft);letter-spacing:.06em;display:block;line-height:1.2;margin-top:.125rem}
+  .brandmark{display:flex;align-items:center;gap:.5rem;min-width:0;flex:1 1 auto}
+  .brandmark svg{flex:none;width:1.875rem;height:1.875rem}
+  .brandmark .txt{min-width:0}
+  .brandmark b{
+    display:block;font-family:Jua,sans-serif;font-weight:400;font-size:1.125rem;
+    letter-spacing:-.01em;line-height:1.25;white-space:nowrap;
+  }
+  .brandmark span{
+    font-size:.625rem;color:var(--ink-soft);letter-spacing:.03em;display:block;line-height:1.2;
+    margin-top:.125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tools{display:flex;align-items:center;gap:.3125rem;flex:none}
   .top a.call{
-    flex:none;display:inline-flex;align-items:center;gap:.375rem;
+    flex:none;display:inline-flex;align-items:center;gap:.3125rem;
     background:var(--card);border:1px solid var(--line);color:var(--terra-d);
-    padding:.5rem .8125rem;border-radius:999px;font-size:.8125rem;font-weight:700;
+    padding:.4375rem .6875rem;border-radius:999px;font-size:.75rem;font-weight:700;
+    letter-spacing:-.01em;white-space:nowrap;
   }
+
+  /* ---------- language switch ---------- */
+  .lang{position:relative}
+  .lang-btn{
+    display:inline-flex;align-items:center;gap:.15625rem;
+    background:var(--card);border:1px solid var(--line);color:var(--terra-d);
+    padding:.4375rem .4375rem;border-radius:999px;
+    font-size:.6875rem;font-weight:800;letter-spacing:.03em;line-height:1;
+  }
+  .lang-btn svg{flex:none}
+  .lang-btn .caret{opacity:.65;transition:transform .15s ease}
+  .lang.open .lang-btn{background:var(--terra-soft);border-color:var(--terra-soft)}
+  .lang.open .caret{transform:rotate(180deg)}
+  .lang-menu{
+    position:absolute;right:0;top:calc(100% + .375rem);z-index:70;
+    width:9.5rem;background:var(--card);border:1px solid var(--line);
+    border-radius:.875rem;box-shadow:0 18px 36px -18px rgba(70,36,24,.55);
+    padding:.3125rem;display:grid;gap:.0625rem;
+  }
+  .lang-menu[hidden]{display:none}
+  .lang-opt{
+    display:flex;align-items:center;gap:.5rem;width:100%;
+    padding:.5rem .4375rem;border-radius:.5rem;
+    font-size:.8125rem;line-height:1.2;text-align:left;color:var(--ink);
+  }
+  .lang-opt .code{
+    flex:none;width:1.75rem;font-size:.625rem;font-weight:800;color:var(--terra);letter-spacing:.06em;
+  }
+  .lang-opt[aria-selected="true"]{background:var(--terra-soft);color:var(--terra-d);font-weight:800}
+  .lang-opt[aria-selected="true"] .code{color:var(--terra-d)}
+
+  /* 데스크톱: 9개 언어 약자를 한 줄로 (드롭다운 대신) */
+  .lang-row{display:none}
 
   /* ---------- hero ---------- */
   .hero{padding:.375rem 0 .5rem;text-align:center}
@@ -81,6 +123,11 @@
     font-size:4rem;line-height:1.02;margin:.875rem 0 .25rem;
     color:var(--terra-d);
   }
+  .hero-alias{
+    margin:.125rem auto 0;font-size:.8125rem;line-height:1.35;color:var(--ink-soft);
+    letter-spacing:.02em;word-break:keep-all;
+  }
+  html[lang="ko"] .hero-alias{display:none}
   .hero .sub{
     font-size:.91rem;line-height:1.68;color:var(--ink);margin:0 auto;
     word-break:keep-all;
@@ -314,6 +361,28 @@
     .store{grid-template-columns:1fr 1fr}
     .contact-grid{margin-top:4px}
     .closing{margin-top:64px;padding:56px 0 48px}
+    /* header keeps its original desktop sizing */
+    .top{padding:1rem 1.25rem .625rem;gap:.75rem}
+    .brandmark{flex:none}
+    .brandmark svg{width:2.125rem;height:2.125rem}
+    .brandmark b{font-size:1.1875rem}
+    .brandmark span{font-size:.6875rem}
+    .tools{gap:.5rem}
+    .top a.call{padding:.5rem .8125rem;font-size:.8125rem;gap:.375rem}
+    .lang-btn{padding:.5rem .6875rem;font-size:.78125rem;gap:.25rem}
+    .lang-menu{width:10.5rem}
+    /* 데스크톱에서는 컴팩트 드롭다운을 감추고 언어 약자를 한 줄로 펼침 */
+    .lang{display:none}
+    .lang-row{
+      display:flex;align-items:center;gap:.125rem;flex:none;
+      padding:.1875rem;background:var(--card);border:1px solid var(--line);border-radius:999px;
+    }
+    .lang-row button{
+      font-size:.625rem;font-weight:800;letter-spacing:.04em;color:var(--terra-d);
+      padding:.375rem .4375rem;border-radius:999px;line-height:1;
+    }
+    .lang-row button[aria-selected="true"]{background:var(--terra);color:#FFF6E3}
+    .lang-row button:not([aria-selected="true"]):hover{background:var(--terra-soft)}
   }
   @media (min-width:960px){
     .hero h1{font-size:84px}
@@ -338,6 +407,40 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (min-width:960px){ .toast{bottom:24px} }
+
+  /* ---------- i18n adjustments ---------- */
+  /* 모바일 헤더: 로고·언어 버튼·전화번호를 한 줄에 넣기 위한 압축 (전화 아이콘은 숨김) */
+  @media (max-width:719.98px){
+    .top a.call svg{display:none}
+    html:not([lang="ko"]) .brandmark span{font-size:.59375rem;letter-spacing:.015em}
+  }
+  /* 다른 언어: 단어 단위 강제 줄바꿈(keep-all)이 태국어·중국어 줄바꿈을 막지 않도록 */
+  html:not([lang="ko"]) .hero .sub,
+  html:not([lang="ko"]) .sec-head p,
+  html:not([lang="ko"]) .menu-card .desc,
+  html:not([lang="ko"]) .review-q,
+  html:not([lang="ko"]) .tax,
+  html:not([lang="ko"]) .closing p,
+  html:not([lang="ko"]) .fact span,
+  html:not([lang="ko"]) .cat-list li,
+  html:not([lang="ko"]) .addr,
+  html:not([lang="ko"]) .addr small,
+  html:not([lang="ko"]) .catering-body .lead,
+  html:not([lang="ko"]) .menu-note{word-break:normal;overflow-wrap:break-word}
+
+  /* 라틴 문자 브랜드명(빵그라미 → Bbanggrammy)이 390px 폭에 들어가도록 */
+  html:not([lang="ko"]) .hero h1{font-size:3rem;letter-spacing:0}
+  /* 태국어는 윗줄·아랫줄이 길어 행간을 조금 넓게 */
+  html[lang="th"] body{line-height:1.75}
+  html[lang="th"] h1,
+  html[lang="th"] h2,
+  html[lang="th"] h3,
+  html[lang="th"] .fact b,
+  html[lang="th"] .menu-card .name,
+  html[lang="th"] .lb .cap{line-height:1.42}
+  @media (min-width:960px){
+    html:not([lang="ko"]) .hero h1{font-size:66px}
+  }
 </style>
 </head>
 <body>
@@ -350,15 +453,26 @@
       <circle cx="25.8" cy="17" r="4.6" fill="#E0A08C"/>
       <rect x="27" y="15.9" width="7" height="2.2" rx="1.1" fill="#8E3427"/>
     </svg>
-    <div>
-      <b>빵그라미</b>
-      <span>GLUTEN FREE · 논현동</span>
+    <div class="txt">
+      <b data-i18n="brand_name">빵그라미</b>
+      <span data-i18n="brand_sub">GLUTEN FREE · 논현동</span>
     </div>
   </div>
-  <a class="call" href="tel:05053659999" aria-label="빵그라미로 전화 걸기">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-    0505-365-9999
-  </a>
+  <div class="tools">
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu" data-i18n-aria="lang_aria" aria-label="언어 선택">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.9 12h18.2"/><path d="M12 2.8c2.6 2.5 4 5.8 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.8-4-9.2s1.4-6.7 4-9.2Z"/></svg>
+        <span id="langCode">KR</span>
+        <svg class="caret" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden></div>
+    </div>
+    <div class="lang-row" id="langRow" role="group" data-i18n-aria="lang_aria" aria-label="언어 선택"></div>
+    <a class="call" href="tel:05053659999" data-i18n-aria="call_aria" aria-label="빵그라미로 전화 걸기">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      0505-365-9999
+    </a>
+  </div>
 </header>
 
 <!-- ================= HERO ================= -->
@@ -367,28 +481,29 @@
     <div>
       <p class="eyebrow">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
-        논현동 · 글루텐프리 디저트 카페
+        <span data-i18n="hero_eyebrow">논현동 · 글루텐프리 디저트 카페</span>
       </p>
-      <h1>빵그라미</h1>
-      <p class="sub">
+      <h1 data-i18n="hero_title">빵그라미</h1>
+      <p class="hero-alias" data-i18n="hero_alias">(パングラミ · 빵그라미)</p>
+      <p class="sub" data-i18n="hero_sub">
         쌀가루·타피오카로 구워낸 <b>겉바속쫀</b> 글루텐프리 디저트<br>
         매일 매장에서 굽습니다. 포장·배달·단체주문 모두 가능해요.
       </p>
       <ul class="nodough">
-        <li><em>밀가루</em> 없이</li>
-        <li><em>우유</em> 없이</li>
-        <li><em>계란</em> 없이</li>
+        <li data-i18n="nodough1"><em>밀가루</em> 없이</li>
+        <li data-i18n="nodough2"><em>우유</em> 없이</li>
+        <li data-i18n="nodough3"><em>계란</em> 없이</li>
       </ul>
       <div class="hero-cta">
         <a class="btn btn-primary" href="tel:05053659999">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-          전화로 문의
+          <span data-i18n="hero_call">전화로 문의</span>
         </a>
-        <a class="btn btn-ghost" href="#catering">단체주문 상담</a>
+        <a class="btn btn-ghost" href="#catering"><span data-i18n="hero_catering">단체주문 상담</span></a>
       </div>
     </div>
     <div class="hero-photo">
-      <img src="images/hero.jpg" alt="빵그라미 글루텐프리 디저트 모듬" width="1024" height="1024">
+      <img src="images/hero.jpg" alt="빵그라미 글루텐프리 디저트 모듬" width="1024" height="1024" data-i18n-alt="hero_alt">
       <div class="stamp" aria-hidden="true"><span>GLUTEN<b>FREE</b></span></div>
     </div>
   </div>
@@ -396,10 +511,10 @@
 
 <div class="ribbon">
   <div class="wrap">
-    <span>겉바속쫀 글루텐프리</span><i>·</i>
-    <span>8가지 맛</span><i>·</i>
-    <span>매일 굽는 글루텐프리</span><i>·</i>
-    <span>기업행사 출장 · 단체주문</span>
+    <span data-i18n="ribbon1">겉바속쫀 글루텐프리</span><i>·</i>
+    <span data-i18n="ribbon2">8가지 맛</span><i>·</i>
+    <span data-i18n="ribbon3">매일 굽는 글루텐프리</span><i>·</i>
+    <span data-i18n="ribbon4">기업행사 출장 · 단체주문</span>
   </div>
 </div>
 
@@ -407,49 +522,49 @@
 <section id="menu">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">MENU</p>
-      <h2>대표 메뉴 8종</h2>
-      <p>원하시는 맛으로 낱개부터 세트까지 골라 담아 보세요.</p>
+      <p class="kicker" data-i18n="menu_kicker">MENU</p>
+      <h2 data-i18n="menu_h2">대표 메뉴 8종</h2>
+      <p data-i18n="menu_p">원하시는 맛으로 낱개부터 세트까지 골라 담아 보세요.</p>
     </div>
 
     <div class="menu-grid" id="menuGrid">
-      <button class="menu-card" type="button" data-name="단팥" data-img="images/menu-redbean.jpg" data-desc="달콤한 단팥에 고소한 해바라기씨">
+      <button class="menu-card" type="button" data-img="images/menu-redbean.jpg">
         <span class="ph"><img src="images/menu-redbean.jpg" alt="단팥 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">단팥</span><span class="desc">달콤한 단팥에<br>고소한 해바라기씨</span></span>
+        <span class="txt"><span class="name" data-i18n="i1n">단팥</span><span class="desc" data-i18n="i1d">달콤한 단팥에<br>고소한 해바라기씨</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="슈크림" data-img="images/menu-custard.jpg" data-desc="입안 가득 부드러운 커스터드 크림">
+      <button class="menu-card" type="button" data-img="images/menu-custard.jpg">
         <span class="ph"><img src="images/menu-custard.jpg" alt="슈크림 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">슈크림</span><span class="desc">입안 가득 부드러운<br>커스터드 크림</span></span>
+        <span class="txt"><span class="name" data-i18n="i2n">슈크림</span><span class="desc" data-i18n="i2d">입안 가득 부드러운<br>커스터드 크림</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="소시지" data-img="images/menu-sausage.jpg" data-desc="쫀쫀한 빵과 만나는 가득 찬 통소시지">
+      <button class="menu-card" type="button" data-img="images/menu-sausage.jpg">
         <span class="ph"><img src="images/menu-sausage.jpg" alt="소시지 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">소시지</span><span class="desc">쫀쫀한 빵과 만나는<br>가득 찬 통소시지</span></span>
+        <span class="txt"><span class="name" data-i18n="i3n">소시지</span><span class="desc" data-i18n="i3d">쫀쫀한 빵과 만나는<br>가득 찬 통소시지</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="피자" data-img="images/menu-pizza.jpg" data-desc="페퍼로니·스위트콘·올리브, 토마토 소스의 조합">
+      <button class="menu-card" type="button" data-img="images/menu-pizza.jpg">
         <span class="ph"><img src="images/menu-pizza.jpg" alt="피자 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">피자</span><span class="desc">페퍼로니·스위트콘·올리브<br>토마토 소스의 조합</span></span>
+        <span class="txt"><span class="name" data-i18n="i4n">피자</span><span class="desc" data-i18n="i4d">페퍼로니·스위트콘·올리브<br>토마토 소스의 조합</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="치즈" data-img="images/menu-cheese.jpg" data-desc="쭈욱 늘어나 고소한 모짜렐라">
+      <button class="menu-card" type="button" data-img="images/menu-cheese.jpg">
         <span class="ph"><img src="images/menu-cheese.jpg" alt="치즈 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">치즈</span><span class="desc">쭈욱 늘어나<br>고소한 모짜렐라</span></span>
+        <span class="txt"><span class="name" data-i18n="i5n">치즈</span><span class="desc" data-i18n="i5d">쭈욱 늘어나<br>고소한 모짜렐라</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="초코" data-img="images/menu-choco.jpg" data-desc="진한 프리미엄 가나슈, 고소하게 볶은 땅콩분태">
+      <button class="menu-card" type="button" data-img="images/menu-choco.jpg">
         <span class="ph"><img src="images/menu-choco.jpg" alt="초코 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">초코</span><span class="desc">진한 프리미엄 가나슈<br>고소하게 볶은 땅콩분태</span></span>
+        <span class="txt"><span class="name" data-i18n="i6n">초코</span><span class="desc" data-i18n="i6d">진한 프리미엄 가나슈<br>고소하게 볶은 땅콩분태</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="미니에그" data-img="images/menu-miniegg.jpg" data-desc="정성가득한 맛간장에 조려진 메추리알 세 알">
+      <button class="menu-card" type="button" data-img="images/menu-miniegg.jpg">
         <span class="ph"><img src="images/menu-miniegg.jpg" alt="미니에그 빵그라미" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">미니에그</span><span class="desc">정성가득한 맛간장에<br>조려진 메추리알 세 알</span></span>
+        <span class="txt"><span class="name" data-i18n="i7n">미니에그</span><span class="desc" data-i18n="i7d">정성가득한 맛간장에<br>조려진 메추리알 세 알</span></span>
       </button>
-      <button class="menu-card" type="button" data-name="불닭" data-img="images/menu-buldak.jpg" data-desc="원조처럼 화끈하고 매콤달콤 당기는 불닭">
+      <button class="menu-card" type="button" data-img="images/menu-buldak.jpg">
         <span class="ph"><img src="images/menu-buldak.jpg" alt="불닭 빵그라미" width="1450" height="1085" loading="lazy"><span class="zoom" aria-hidden="true">＋</span></span>
-        <span class="txt"><span class="name">불닭</span><span class="desc">원조처럼 화끈하고<br>매콤달콤 당기는 불닭</span></span>
+        <span class="txt"><span class="name" data-i18n="i8n">불닭</span><span class="desc" data-i18n="i8d">원조처럼 화끈하고<br>매콤달콤 당기는 불닭</span></span>
       </button>
     </div>
 
     <p class="menu-note">
       <span aria-hidden="true">💡</span>
-      <span><b>사진을 누르면 크게 볼 수 있어요.</b> 가격과 재료, 알레르기 정보는 매장으로 문의해 주세요.</span>
+      <span data-i18n="menu_note"><b>사진을 누르면 크게 볼 수 있어요.</b> 가격과 재료, 알레르기 정보는 매장으로 문의해 주세요.</span>
     </p>
   </div>
 </section>
@@ -458,28 +573,28 @@
 <section class="facts">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">WHY</p>
-      <h2>빵인데, 밀가루가 없어요</h2>
-      <p>속 편하게 먹는 글루텐프리 간식. 반죽부터 매장에서 만듭니다.</p>
+      <p class="kicker" data-i18n="why_kicker">WHY</p>
+      <h2 data-i18n="why_h2">빵인데, 밀가루가 없어요</h2>
+      <p data-i18n="why_p">속 편하게 먹는 글루텐프리 간식. 반죽부터 매장에서 만듭니다.</p>
     </div>
     <div class="fact-grid">
       <div class="fact">
         <span class="ic" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E3427" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v18M7 6.5c0-1 1-1.5 2.5-1.5M17 17.5c0 1-1 1.5-2.5 1.5"/><path d="M4.5 8.5 19.5 5M4.5 15.5 19.5 12"/></svg>
         </span>
-        <div><b>쌀가루 반죽</b><span>밀가루 대신 쌀가루로 반죽해요.</span></div>
+        <div><b data-i18n="f1t">쌀가루 반죽</b><span data-i18n="f1d">밀가루 대신 쌀가루로 반죽해요.</span></div>
       </div>
       <div class="fact">
         <span class="ic" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E3427" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="9" r="3.2"/><circle cx="15.5" cy="14" r="3.2"/><circle cx="7" cy="16.5" r="2.2"/></svg>
         </span>
-        <div><b>타피오카 전분</b><span>겉은 바삭, 속은 쫀쫀한 식감을 만듭니다.</span></div>
+        <div><b data-i18n="f2t">타피오카 전분</b><span data-i18n="f2d">겉은 바삭, 속은 쫀쫀한 식감을 만듭니다.</span></div>
       </div>
       <div class="fact">
         <span class="ic" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8E3427" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.7-7-10a7 7 0 0 1 14 0c0 5.3-7 10-7 10Z"/><path d="m9 11 2 2 4-4"/></svg>
         </span>
-        <div><b>우유·계란 없이</b><span>부담 없이, 속 편한 간식이에요.</span></div>
+        <div><b data-i18n="f3t">우유·계란 없이</b><span data-i18n="f3d">부담 없이, 속 편한 간식이에요.</span></div>
       </div>
     </div>
   </div>
@@ -489,22 +604,22 @@
 <section id="catering">
   <div class="wrap">
     <div class="catering-card">
-      <img src="images/catering.jpg" alt="나무 테이블 위 접시에 담긴 빵그라미 디저트 세트" width="1024" height="1024" loading="lazy">
+      <img src="images/catering.jpg" alt="나무 테이블 위 접시에 담긴 빵그라미 디저트 세트" width="1024" height="1024" loading="lazy" data-i18n-alt="cat_alt">
       <div class="catering-body">
-        <p class="kicker" style="font-size:12px;font-weight:800;color:var(--terra);letter-spacing:.14em;margin:0 0 6px">CATERING · B2B</p>
-        <span class="catering-badge">✨ 최근 기업 나눔행사 · 2시간 300인분 현장 조리</span>
-        <h2>기업행사 출장 · 단체주문</h2>
-        <p class="lead">세미나 다과, 사내 복지 간식, 행사 답례품까지.<br>행사장에서 바로 구워 드립니다.</p>
+        <p class="kicker" data-i18n="cat_kicker" style="font-size:12px;font-weight:800;color:var(--terra);letter-spacing:.14em;margin:0 0 6px">CATERING · B2B</p>
+        <span class="catering-badge" data-i18n="cat_badge">✨ 최근 기업 나눔행사 · 2시간 300인분 현장 조리</span>
+        <h2 data-i18n="cat_h2">기업행사 출장 · 단체주문</h2>
+        <p class="lead" data-i18n="cat_lead">세미나 다과, 사내 복지 간식, 행사 답례품까지.<br>행사장에서 바로 구워 드립니다.</p>
         <ul class="cat-list">
-          <li><span class="dot"></span><span><b>기업 복지 · 세미나 다과</b> — 회의·워크숍 간식</span></li>
-          <li><span class="dot"></span><span><b>현장 출장 조리</b> — 행사장 내 직접 굽는 디저트</span></li>
-          <li><span class="dot"></span><span><b>답례품 · 선물 포장</b> — 맞춤 개별·세트 포장</span></li>
-          <li><span class="dot"></span><span><b>일반과세자</b> — 세금계산서 · 견적서 발급</span></li>
+          <li><span class="dot"></span><span data-i18n="cat_l1"><b>기업 복지 · 세미나 다과</b> — 회의·워크숍 간식</span></li>
+          <li><span class="dot"></span><span data-i18n="cat_l2"><b>현장 출장 조리</b> — 행사장 내 직접 굽는 디저트</span></li>
+          <li><span class="dot"></span><span data-i18n="cat_l3"><b>답례품 · 선물 포장</b> — 맞춤 개별·세트 포장</span></li>
+          <li><span class="dot"></span><span data-i18n="cat_l4"><b>일반과세자</b> — 세금계산서 · 견적서 발급</span></li>
         </ul>
-        <p class="tax"><b>시간과 수량은 협의해서 맞춰 드려요.</b><br>날짜·인원·예산을 알려 주시면 맞춤 견적을 드립니다.<br>최소 수량과 출장 가능 지역은 전화로 문의해 주세요.</p>
+        <p class="tax" data-i18n="cat_note"><b>시간과 수량은 협의해서 맞춰 드려요.</b><br>날짜·인원·예산을 알려 주시면 맞춤 견적을 드립니다.<br>최소 수량과 출장 가능 지역은 전화로 문의해 주세요.</p>
         <div class="catering-cta">
-          <a class="btn btn-primary" href="tel:05053659999">전화로 상담</a>
-          <a class="btn btn-ghost" href="sms:05053659999">문자로 문의</a>
+          <a class="btn btn-primary" href="tel:05053659999"><span data-i18n="cat_call">전화로 상담</span></a>
+          <a class="btn btn-ghost" href="sms:05053659999"><span data-i18n="cat_sms">문자로 문의</span></a>
         </div>
       </div>
     </div>
@@ -515,22 +630,22 @@
 <section class="reviews">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">REVIEWS · ★ 5.0</p>
-      <h2>실제 손님들의 한 줄</h2>
-      <p>배달·포장·선물까지, 직접 드셔 보신 분들의 후기예요.</p>
+      <p class="kicker" data-i18n="rev_kicker">REVIEWS · ★ 5.0</p>
+      <h2 data-i18n="rev_h2">실제 손님들의 한 줄</h2>
+      <p data-i18n="rev_p">배달·포장·선물까지, 직접 드셔 보신 분들의 후기예요.</p>
     </div>
     <div class="review-grid">
       <article class="review-card">
-        <span class="review-src">쿠팡이츠 실제 후기 · 개인</span>
-        <p class="review-q">“이색적이고 맛있어요!<br>글루텐프리라 자주 시켜 먹을 것 같아요”</p>
+        <span class="review-src" data-i18n="r1src">쿠팡이츠 실제 후기 · 개인</span>
+        <p class="review-q" data-i18n="r1q">“이색적이고 맛있어요!<br>글루텐프리라 자주 시켜 먹을 것 같아요”</p>
       </article>
       <article class="review-card">
-        <span class="review-src">배달의민족 실제 후기 · 회사 간식</span>
-        <p class="review-q">“회의하면서 먹기 정말<br>딱 좋은 간식이었어요”</p>
+        <span class="review-src" data-i18n="r2src">배달의민족 실제 후기 · 회사 간식</span>
+        <p class="review-q" data-i18n="r2q">“회의하면서 먹기 정말<br>딱 좋은 간식이었어요”</p>
       </article>
       <article class="review-card">
-        <span class="review-src">네이버 실제 후기 · 포장·선물</span>
-        <p class="review-q">“딱 맞는 종이포장지에 쏙쏙<br>선물용으로도 너무 좋아요”</p>
+        <span class="review-src" data-i18n="r3src">네이버 실제 후기 · 포장·선물</span>
+        <p class="review-q" data-i18n="r3q">“딱 맞는 종이포장지에 쏙쏙<br>선물용으로도 너무 좋아요”</p>
       </article>
     </div>
   </div>
@@ -540,56 +655,56 @@
 <section id="store">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">VISIT</p>
-      <h2>매장 안내 &amp; 문의</h2>
-      <p>홀 없이 포장·배달로 운영하는 매장이에요.<br>오시기 전 전화 주시면 바로 구워 둘게요.</p>
+      <p class="kicker" data-i18n="store_kicker">VISIT</p>
+      <h2 data-i18n="store_h2">매장 안내 &amp; 문의</h2>
+      <p data-i18n="store_p">홀 없이 포장·배달로 운영하는 매장이에요.<br>오시기 전 전화 주시면 바로 구워 둘게요.</p>
     </div>
 
     <div class="store">
       <div class="store-card">
-        <h3><span class="pin" aria-hidden="true">📍</span> 오시는 길</h3>
+        <h3><span class="pin" aria-hidden="true">📍</span> <span data-i18n="way_h3">오시는 길</span></h3>
         <p class="addr">
-          서울 강남구 강남대로122길 50, 102호
-          <small>논현초등학교 정문 바로 맞은편<br>신분당선 논현역 3번 출구 521m</small>
+          <span data-i18n="addr_main">서울 강남구 강남대로122길 50, 102호</span>
+          <small data-i18n="addr_small">논현초등학교 정문 바로 맞은편<br>신분당선 논현역 3번 출구 521m</small>
         </p>
-        <a class="btn btn-ghost" style="margin-top:14px;min-height:48px;font-size:14px" href="https://m.place.naver.com/restaurant/2010324366/home">네이버 플레이스에서 보기</a>
+        <a class="btn btn-ghost" style="margin-top:14px;min-height:48px;font-size:14px" href="https://m.place.naver.com/restaurant/2010324366/home"><span data-i18n="place_btn">네이버 플레이스에서 보기</span></a>
       </div>
 
       <div class="store-card">
-        <h3><span class="pin" aria-hidden="true">🕒</span> 영업시간</h3>
+        <h3><span class="pin" aria-hidden="true">🕒</span> <span data-i18n="hours_h3">영업시간</span></h3>
         <ul class="hours">
-          <li><span class="k">평일</span><span class="v">15:00 ~ 02:00</span></li>
-          <li><span class="k">토요일</span><span class="v">15:00 ~ 22:00</span></li>
-          <li class="closed"><span class="k">일요일</span><span class="v">휴무</span></li>
+          <li><span class="k" data-i18n="dow_wd">평일</span><span class="v">15:00 ~ 02:00</span></li>
+          <li><span class="k" data-i18n="dow_sat">토요일</span><span class="v">15:00 ~ 22:00</span></li>
+          <li class="closed"><span class="k" data-i18n="dow_sun">일요일</span><span class="v" data-i18n="dow_closed">휴무</span></li>
         </ul>
       </div>
 
       <div class="store-card" style="grid-column:1/-1">
-        <h3><span class="pin" aria-hidden="true">💬</span> 문의</h3>
+        <h3><span class="pin" aria-hidden="true">💬</span> <span data-i18n="contact_h3">문의</span></h3>
         <div class="contact-grid">
           <a class="contact-btn primary" style="grid-column:1/-1" href="tel:05053659999">
-            <span class="t">전화 / 문자 가능</span><span class="n">0505-365-9999</span>
+            <span class="t" data-i18n="contact_call_t">전화 / 문자 가능</span><span class="n">0505-365-9999</span>
           </a>
           <a class="contact-btn" href="https://m.place.naver.com/restaurant/2010324366/home">
-            <span class="t">네이버 플레이스</span><span class="n">빵그라미 플레이스</span>
+            <span class="t" data-i18n="place_t">네이버 플레이스</span><span class="n" data-i18n="place_n">빵그라미 플레이스</span>
           </a>
           <a class="contact-btn" href="https://instagram.com/bbanggrammy">
-            <span class="t">인스타 DM</span><span class="n">@bbanggrammy</span>
+            <span class="t" data-i18n="insta_t">인스타 DM</span><span class="n">@bbanggrammy</span>
           </a>
         </div>
       </div>
 
       <div class="store-card" style="grid-column:1/-1">
-        <h3><span class="pin" aria-hidden="true">🛵</span> 배달앱 주문</h3>
+        <h3><span class="pin" aria-hidden="true">🛵</span> <span data-i18n="deliv_h3">배달앱 주문</span></h3>
         <div class="delivery-grid">
           <a class="deliv-btn" href="https://s.baemin.com/ny000KUaqVTtP">
-            <span class="n">배달의민족</span><span class="t">바로 주문</span>
+            <span class="n" data-i18n="deliv_n1">배달의민족</span><span class="t" data-i18n="deliv_order">바로 주문</span>
           </a>
           <a class="deliv-btn" href="https://web.coupangeats.com/share?storeId=1031052&dishId&key=57fe6ade-a580-4aac-bff8-6c3bcf5cbd5a">
-            <span class="n">쿠팡이츠</span><span class="t">바로 주문</span>
+            <span class="n" data-i18n="deliv_n2">쿠팡이츠</span><span class="t" data-i18n="deliv_order">바로 주문</span>
           </a>
           <a class="deliv-btn" href="https://ws.yogiyo.co.kr/5ciwo4o">
-            <span class="n">요기요</span><span class="t">바로 주문</span>
+            <span class="n" data-i18n="deliv_n3">요기요</span><span class="t" data-i18n="deliv_order">바로 주문</span>
           </a>
         </div>
       </div>
@@ -600,41 +715,41 @@
 <!-- ================= CLOSING ================= -->
 <section class="closing" style="padding-top:38px">
   <div class="wrap">
-    <h2>단체 간식, 한 번에 상담하세요</h2>
-    <p>기업행사 · 세미나 · 답례품<br>날짜와 인원만 알려 주시면 바로 견적 드립니다.</p>
-    <a class="btn" href="tel:05053659999">0505-365-9999 전화하기</a>
+    <h2 data-i18n="close_h2">단체 간식, 한 번에 상담하세요</h2>
+    <p data-i18n="close_p">기업행사 · 세미나 · 답례품<br>날짜와 인원만 알려 주시면 바로 견적 드립니다.</p>
+    <a class="btn" href="tel:05053659999"><span data-i18n="close_btn">0505-365-9999 전화하기</span></a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <b>빵그라미</b><span class="sep">|</span>논현동 글루텐프리 디저트<br>
-    서울 강남구 강남대로122길 50, 102호<span class="sep">|</span>0505-365-9999<br>
-    평일 15:00–02:00 · 토 15:00–22:00 · 일 휴무
+    <b>빵그라미</b><span class="sep">|</span><span data-i18n="foot_desc">논현동 글루텐프리 디저트</span><br>
+    <span data-i18n="foot_addr">서울 강남구 강남대로122길 50, 102호</span><span class="sep">|</span>0505-365-9999<br>
+    <span data-i18n="foot_hours">평일 15:00–02:00 · 토 15:00–22:00 · 일 휴무</span>
   </div>
 </footer>
 
 <!-- ================= FIXED CTA (mobile) ================= -->
-<nav class="cta-bar" aria-label="빠른 문의">
+<nav class="cta-bar" data-i18n-aria="quick_aria" aria-label="빠른 문의">
   <div class="cta-inner">
     <a class="cta-btn main" href="tel:05053659999">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-      전화
+      <span data-i18n="quick_call">전화</span>
     </a>
     <a class="cta-btn" href="sms:05053659999">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.4-.6L3 21l1.7-4.2A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg>
-      문자
+      <span data-i18n="quick_sms">문자</span>
     </a>
     <a class="cta-btn" href="https://instagram.com/bbanggrammy">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-      인스타
+      <span data-i18n="quick_insta">인스타</span>
     </a>
   </div>
 </nav>
 
 <!-- ================= LIGHTBOX ================= -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="메뉴 사진 크게 보기" hidden>
-  <button class="close" id="lbClose" type="button" aria-label="닫기">✕</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" data-i18n-aria="lb_aria" aria-label="메뉴 사진 크게 보기" hidden>
+  <button class="close" id="lbClose" type="button" data-i18n-aria="lb_close_aria" aria-label="닫기">✕</button>
   <img id="lbImg" src="" alt="">
   <div class="cap" id="lbCap"></div>
 </div>
@@ -643,7 +758,1130 @@
 
 <script>
 (function () {
-  /* 문자 링크: 문자 앱이 열리지 않는 화면에서도 번호를 확인할 수 있게 안내 */
+  /* ============================================================
+     다국어 사전 (정적 i18n 객체 · 외부 API 호출 없음)
+     값은 HTML 문자열이며 data-i18n 속성 요소의 innerHTML로 적용됩니다.
+     ============================================================ */
+  var I18N = {
+    ko: {
+      doc_title: "빵그라미 홈페이지",
+      brand_sub: "GLUTEN FREE · 논현동",
+      brand_name: "빵그라미",
+      call_aria: "빵그라미로 전화 걸기",
+      lang_aria: "언어 선택",
+      hero_eyebrow: "논현동 · 글루텐프리 디저트 카페",
+      hero_title: "빵그라미",
+      hero_alias: "(빵그라미)",
+      hero_sub: "쌀가루·타피오카로 구워낸 <b>겉바속쫀</b> 글루텐프리 디저트<br>매일 매장에서 굽습니다. 포장·배달·단체주문 모두 가능해요.",
+      nodough1: "<em>밀가루</em> 없이",
+      nodough2: "<em>우유</em> 없이",
+      nodough3: "<em>계란</em> 없이",
+      hero_call: "전화로 문의",
+      hero_catering: "단체주문 상담",
+      hero_alt: "빵그라미 글루텐프리 디저트 모듬",
+      ribbon1: "겉바속쫀 글루텐프리",
+      ribbon2: "8가지 맛",
+      ribbon3: "매일 굽는 글루텐프리",
+      ribbon4: "기업행사 출장 · 단체주문",
+      menu_kicker: "MENU",
+      menu_h2: "대표 메뉴 8종",
+      menu_p: "원하시는 맛으로 낱개부터 세트까지 골라 담아 보세요.",
+      i1n: "단팥",
+      i1d: "달콤한 단팥에<br>고소한 해바라기씨",
+      i2n: "슈크림",
+      i2d: "입안 가득 부드러운<br>커스터드 크림",
+      i3n: "소시지",
+      i3d: "쫀쫀한 빵과 만나는<br>가득 찬 통소시지",
+      i4n: "피자",
+      i4d: "페퍼로니·스위트콘·올리브<br>토마토 소스의 조합",
+      i5n: "치즈",
+      i5d: "쭈욱 늘어나<br>고소한 모짜렐라",
+      i6n: "초코",
+      i6d: "진한 프리미엄 가나슈<br>고소하게 볶은 땅콩분태",
+      i7n: "미니에그",
+      i7d: "정성가득한 맛간장에<br>조려진 메추리알 세 알",
+      i8n: "불닭",
+      i8d: "원조처럼 화끈하고<br>매콤달콤 당기는 불닭",
+      menu_note: "<b>사진을 누르면 크게 볼 수 있어요.</b> 가격과 재료, 알레르기 정보는 매장으로 문의해 주세요.",
+      why_kicker: "WHY",
+      why_h2: "빵인데, 밀가루가 없어요",
+      why_p: "속 편하게 먹는 글루텐프리 간식. 반죽부터 매장에서 만듭니다.",
+      f1t: "쌀가루 반죽",
+      f1d: "밀가루 대신 쌀가루로 반죽해요.",
+      f2t: "타피오카 전분",
+      f2d: "겉은 바삭, 속은 쫀쫀한 식감을 만듭니다.",
+      f3t: "우유·계란 없이",
+      f3d: "부담 없이, 속 편한 간식이에요.",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ 최근 기업 나눔행사 · 2시간 300인분 현장 조리",
+      cat_h2: "기업행사 출장 · 단체주문",
+      cat_lead: "세미나 다과, 사내 복지 간식, 행사 답례품까지.<br>행사장에서 바로 구워 드립니다.",
+      cat_l1: "<b>기업 복지 · 세미나 다과</b> — 회의·워크숍 간식",
+      cat_l2: "<b>현장 출장 조리</b> — 행사장 내 직접 굽는 디저트",
+      cat_l3: "<b>답례품 · 선물 포장</b> — 맞춤 개별·세트 포장",
+      cat_l4: "<b>일반과세자</b> — 세금계산서 · 견적서 발급",
+      cat_note: "<b>시간과 수량은 협의해서 맞춰 드려요.</b><br>날짜·인원·예산을 알려 주시면 맞춤 견적을 드립니다.<br>최소 수량과 출장 가능 지역은 전화로 문의해 주세요.",
+      cat_call: "전화로 상담",
+      cat_sms: "문자로 문의",
+      cat_alt: "나무 테이블 위 접시에 담긴 빵그라미 디저트 세트",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "실제 손님들의 한 줄",
+      rev_p: "배달·포장·선물까지, 직접 드셔 보신 분들의 후기예요.",
+      r1src: "쿠팡이츠 실제 후기 · 개인",
+      r1q: "“이색적이고 맛있어요!<br>글루텐프리라 자주 시켜 먹을 것 같아요”",
+      r2src: "배달의민족 실제 후기 · 회사 간식",
+      r2q: "“회의하면서 먹기 정말<br>딱 좋은 간식이었어요”",
+      r3src: "네이버 실제 후기 · 포장·선물",
+      r3q: "“딱 맞는 종이포장지에 쏙쏙<br>선물용으로도 너무 좋아요”",
+      store_kicker: "VISIT",
+      store_h2: "매장 안내 &amp; 문의",
+      store_p: "홀 없이 포장·배달로 운영하는 매장이에요.<br>오시기 전 전화 주시면 바로 구워 둘게요.",
+      way_h3: "오시는 길",
+      addr_main: "서울 강남구 강남대로122길 50, 102호",
+      addr_small: "논현초등학교 정문 바로 맞은편<br>신분당선 논현역 3번 출구 521m",
+      place_btn: "네이버 플레이스에서 보기",
+      hours_h3: "영업시간",
+      dow_wd: "평일",
+      dow_sat: "토요일",
+      dow_sun: "일요일",
+      dow_closed: "휴무",
+      contact_h3: "문의",
+      contact_call_t: "전화 / 문자 가능",
+      place_t: "네이버 플레이스",
+      place_n: "빵그라미 플레이스",
+      insta_t: "인스타 DM",
+      deliv_h3: "배달앱 주문",
+      deliv_n1: "배달의민족",
+      deliv_n2: "쿠팡이츠",
+      deliv_n3: "요기요",
+      deliv_order: "바로 주문",
+      quick_aria: "빠른 문의",
+      quick_call: "전화",
+      quick_sms: "문자",
+      quick_insta: "인스타",
+      lb_aria: "메뉴 사진 크게 보기",
+      lb_close_aria: "닫기",
+      lb_suffix: " · 글루텐프리",
+      close_h2: "단체 간식, 한 번에 상담하세요",
+      close_p: "기업행사 · 세미나 · 답례품<br>날짜와 인원만 알려 주시면 바로 견적 드립니다.",
+      close_btn: "0505-365-9999 전화하기",
+      foot_desc: "논현동 글루텐프리 디저트",
+      foot_addr: "서울 강남구 강남대로122길 50, 102호",
+      foot_hours: "평일 15:00–02:00 · 토 15:00–22:00 · 일 휴무",
+      toast_sms: "0505-365-9999 로 문자 주세요"
+    },
+
+    en: {
+      doc_title: "Bbanggrammy — Gluten-Free Dessert Cafe, Nonhyeon-dong",
+      brand_sub: "GLUTEN FREE · Nonhyeon",
+      brand_name: "Bbanggrammy",
+      call_aria: "Call Bbanggrammy",
+      lang_aria: "Select language",
+      hero_eyebrow: "Nonhyeon-dong · Gluten-free dessert cafe",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(빵그라미 · Korean Name)",
+      hero_sub: "Gluten-free desserts baked with rice flour and tapioca — <b>crisp outside, chewy inside</b><br>Baked fresh in our shop every day. Takeout, delivery and group orders welcome.",
+      nodough1: "<em>Wheat</em>-free",
+      nodough2: "<em>Dairy</em>-free",
+      nodough3: "<em>Egg</em>-free",
+      hero_call: "Call us",
+      hero_catering: "Group order",
+      hero_alt: "Assorted gluten-free desserts from Bbanggrammy",
+      ribbon1: "Crisp outside, chewy inside",
+      ribbon2: "8 flavours",
+      ribbon3: "Gluten-free, baked daily",
+      ribbon4: "Event catering · group orders",
+      menu_kicker: "MENU",
+      menu_h2: "Our 8 signature flavours",
+      menu_p: "Pick your favourite — by the piece or as a set.",
+      i1n: "Red bean",
+      i1d: "Sweet red bean with<br>toasted sunflower seeds",
+      i2n: "Custard",
+      i2d: "Silky custard cream<br>in every bite",
+      i3n: "Sausage",
+      i3d: "A whole sausage wrapped<br>in chewy bread",
+      i4n: "Pizza",
+      i4d: "Pepperoni, sweet corn and olives<br>on tomato sauce",
+      i5n: "Cheese",
+      i5d: "Stretchy, savoury<br>mozzarella",
+      i6n: "Chocolate",
+      i6d: "Rich premium ganache<br>with roasted peanut bits",
+      i7n: "Mini egg",
+      i7d: "Three quail eggs braised<br>in a savoury soy glaze",
+      i8n: "Buldak (spicy chicken)",
+      i8d: "Fiery and sweet-spicy,<br>just like the original",
+      menu_note: "<b>Tap a photo to see it larger.</b> Please ask in store for prices, ingredients and allergen information.",
+      why_kicker: "WHY",
+      why_h2: "It’s bread — but no wheat flour",
+      why_p: "A gluten-free treat that’s easy on the stomach. We make the dough in our own shop.",
+      f1t: "Rice flour dough",
+      f1d: "We use rice flour instead of wheat.",
+      f2t: "Tapioca starch",
+      f2d: "For a crisp outside and a chewy centre.",
+      f3t: "No milk, no eggs",
+      f3d: "A light snack you can enjoy without worry.",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ Recently: a corporate charity event · 300 servings cooked on site in 2 hours",
+      cat_h2: "Corporate events & group orders",
+      cat_lead: "Seminar refreshments, office treats, event favours —<br>we bake right at your venue.",
+      cat_l1: "<b>Office treats · seminar refreshments</b> — for meetings and workshops",
+      cat_l2: "<b>On-site baking</b> — desserts baked fresh at your venue",
+      cat_l3: "<b>Favours · gift wrapping</b> — individual or set packaging to order",
+      cat_l4: "<b>VAT-registered business</b> — tax invoices and quotations issued",
+      cat_note: "<b>Timing and quantity are flexible — let’s work it out together.</b><br>Tell us the date, headcount and budget and we’ll send a tailored quote.<br>Please call for our minimum order and the areas we can travel to.",
+      cat_call: "Call us",
+      cat_sms: "Text us",
+      cat_alt: "A plate of Bbanggrammy desserts on a wooden table",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "One line from real customers",
+      rev_p: "Delivery, takeout and gifts — reviews from people who have tried us.",
+      r1src: "Coupang Eats review · individual",
+      r1q: "“So unique and delicious!<br>Being gluten-free, I’ll be ordering often”",
+      r2src: "Baemin review · office snack",
+      r2q: "“The perfect snack<br>to have during a meeting”",
+      r3src: "Naver review · takeout & gift",
+      r3q: "“Neatly packed in just-right paper wraps —<br>lovely as a gift too”",
+      store_kicker: "VISIT",
+      store_h2: "Visit us",
+      store_p: "We’re a takeout and delivery shop with no dine-in seating.<br>Call ahead and we’ll have it baked and ready.",
+      way_h3: "Find us",
+      addr_main: "50 Gangnam-daero 122-gil, Suite 102, Gangnam-gu, Seoul",
+      addr_small: "Directly across from Nonhyeon Elementary School’s main gate<br>521 m from Nonhyeon Station Exit 3 (Shinbundang Line)<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "View on Naver Place",
+      hours_h3: "Opening hours",
+      dow_wd: "Weekdays",
+      dow_sat: "Saturday",
+      dow_sun: "Sunday",
+      dow_closed: "Closed",
+      contact_h3: "Contact",
+      contact_call_t: "Call or text",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy on Naver",
+      insta_t: "Instagram DM",
+      deliv_h3: "Order on delivery apps",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "Order now",
+      quick_aria: "Quick contact",
+      quick_call: "Call",
+      quick_sms: "Text",
+      quick_insta: "Instagram",
+      lb_aria: "View menu photo larger",
+      lb_close_aria: "Close",
+      lb_suffix: " · gluten-free",
+      close_h2: "Ordering for a group? Let’s talk.",
+      close_p: "Corporate events · seminars · favours<br>Just tell us the date and headcount for a quote.",
+      close_btn: "Call 0505-365-9999",
+      foot_desc: "Gluten-free desserts in Nonhyeon-dong",
+      foot_addr: "50 Gangnam-daero 122-gil, Suite 102, Gangnam-gu, Seoul",
+      foot_hours: "Mon–Fri 15:00–02:00 · Sat 15:00–22:00 · Sun closed",
+      toast_sms: "Please text us at 0505-365-9999"
+    },
+
+    ja: {
+      doc_title: "Bbanggrammy（パングラミ）— ノンヒョン洞のグルテンフリーデザートカフェ",
+      brand_sub: "GLUTEN FREE · ノンヒョン",
+      brand_name: "Bbanggrammy",
+      call_aria: "Bbanggrammy にお電話する",
+      lang_aria: "言語を選択",
+      hero_eyebrow: "ノンヒョン洞 · グルテンフリーデザートカフェ",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(パングラミ · 빵그라미)",
+      hero_sub: "米粉とタピオカで焼き上げた、<b>外はカリッと中はモチッ</b>のグルテンフリーデザート<br>毎日お店で焼いています。テイクアウト・デリバリー・大口注文も承ります。",
+      nodough1: "<em>小麦粉</em>不使用",
+      nodough2: "<em>乳製品</em>不使用",
+      nodough3: "<em>卵</em>不使用",
+      hero_call: "お電話でお問い合わせ",
+      hero_catering: "大口注文のご相談",
+      hero_alt: "Bbanggrammy のグルテンフリーデザート盛り合わせ",
+      ribbon1: "外カリ中モチ・グルテンフリー",
+      ribbon2: "8種類の味",
+      ribbon3: "毎日焼きたてグルテンフリー",
+      ribbon4: "企業イベント出張 · 大口注文",
+      menu_kicker: "MENU",
+      menu_h2: "看板メニュー8種",
+      menu_p: "お好きな味を、1個からセットまでお選びいただけます。",
+      i1n: "あんこ",
+      i1d: "甘いあんこに<br>香ばしいひまわりの種",
+      i2n: "シュークリーム",
+      i2d: "口いっぱいに広がる<br>なめらかカスタードクリーム",
+      i3n: "ソーセージ",
+      i3d: "もちもちのパンに<br>まるごとソーセージ",
+      i4n: "ピザ",
+      i4d: "ペパロニ・スイートコーン・オリーブ<br>トマトソースの組み合わせ",
+      i5n: "チーズ",
+      i5d: "びよーんとのびる<br>香ばしいモッツァレラ",
+      i6n: "チョコ",
+      i6d: "濃厚プレミアムガナッシュ<br>香ばしく炒ったピーナッツ",
+      i7n: "ミニエッグ",
+      i7d: "特製しょうゆだれで煮た<br>うずら卵3個",
+      i8n: "プルダック（辛口チキン）",
+      i8d: "本場のように激辛で<br>甘辛くクセになるプルダック",
+      menu_note: "<b>写真をタップすると大きく見られます。</b>価格・原材料・アレルギー情報は店舗までお問い合わせください。",
+      why_kicker: "WHY",
+      why_h2: "パンなのに、小麦粉を使っていません",
+      why_p: "おなかにやさしいグルテンフリースイーツ。生地からお店で作っています。",
+      f1t: "米粉の生地",
+      f1d: "小麦粉の代わりに米粉で生地を作ります。",
+      f2t: "タピオカ澱粉",
+      f2d: "外はサクッと、中はもちもちの食感に。",
+      f3t: "乳製品・卵不使用",
+      f3d: "気兼ねなく食べられる、やさしいおやつです。",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ 先日は企業のチャリティーイベントで · 2時間で300人分を現地調理",
+      cat_h2: "企業イベント出張 · 大口注文",
+      cat_lead: "セミナーのお茶菓子、社内福利厚生のおやつ、イベントの手土産まで。<br>会場でその場で焼き上げます。",
+      cat_l1: "<b>社内福利厚生 · セミナーのお茶菓子</b> — 会議・ワークショップのおやつに",
+      cat_l2: "<b>現地出張調理</b> — 会場で直接焼くデザート",
+      cat_l3: "<b>手土産 · ギフト包装</b> — 個包装・セット包装もオーダー可能",
+      cat_l4: "<b>一般課税事業者</b> — 税金計算書・見積書を発行",
+      cat_note: "<b>時間と数量はご相談のうえ調整します。</b><br>日程・人数・ご予算をお知らせいただければ、お見積りをお出しします。<br>最低数量と出張可能エリアはお電話でお問い合わせください。",
+      cat_call: "お電話で相談",
+      cat_sms: "メッセージで問い合わせ",
+      cat_alt: "木のテーブルの皿に盛られた Bbanggrammy のデザートセット",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "実際のお客さまのひとこと",
+      rev_p: "デリバリー・テイクアウト・ギフトまで、召し上がった方のレビューです。",
+      r1src: "Coupang Eats 実際のレビュー · 個人",
+      r1q: "“斬新でおいしい！<br>グルテンフリーなので頻繁に頼みたくなります”",
+      r2src: "Baemin 実際のレビュー · 会社のおやつ",
+      r2q: "“会議中に食べるのに<br>本当にちょうどいいおやつでした”",
+      r3src: "Naver 実際のレビュー · テイクアウト・ギフト",
+      r3q: "“ぴったりの紙包装にきれいに入っていて<br>贈り物にもとてもいいです”",
+      store_kicker: "VISIT",
+      store_h2: "店舗案内・お問い合わせ",
+      store_p: "イートインなし、テイクアウトとデリバリー専門のお店です。<br>ご来店前にお電話いただければ焼いてご用意します。",
+      way_h3: "アクセス",
+      addr_main: "ソウル特別市 江南区 江南大路122ギル 50, 102号",
+      addr_small: "ノンヒョン初等学校の正門のすぐ向かい<br>新盆唐線 ノンヒョン駅3番出口から521m<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "Naverプレイスで見る",
+      hours_h3: "営業時間",
+      dow_wd: "平日",
+      dow_sat: "土曜日",
+      dow_sun: "日曜日",
+      dow_closed: "定休日",
+      contact_h3: "お問い合わせ",
+      contact_call_t: "電話 / メッセージ可",
+      place_t: "Naverプレイス",
+      place_n: "Bbanggrammy プレイス",
+      insta_t: "インスタDM",
+      deliv_h3: "デリバリーアプリで注文",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "今すぐ注文",
+      quick_aria: "すぐに問い合わせ",
+      quick_call: "電話",
+      quick_sms: "メッセージ",
+      quick_insta: "インスタ",
+      lb_aria: "メニュー写真を大きく見る",
+      lb_close_aria: "閉じる",
+      lb_suffix: " · グルテンフリー",
+      close_h2: "大口のおやつは、まとめてご相談ください",
+      close_p: "企業イベント · セミナー · 手土産<br>日程と人数をお知らせいただければすぐにお見積りします。",
+      close_btn: "0505-365-9999 に電話する",
+      foot_desc: "ノンヒョンドンのグルテンフリーデザート",
+      foot_addr: "ソウル特別市 江南区 江南大路122ギル 50, 102号",
+      foot_hours: "平日 15:00–02:00 · 土 15:00–22:00 · 日 定休",
+      toast_sms: "0505-365-9999 にメッセージをお願いします"
+    },
+
+    "zh-CN": {
+      doc_title: "Bbanggrammy — 首尔论岘洞无麸质甜品店",
+      brand_sub: "GLUTEN FREE · 论岘洞",
+      brand_name: "Bbanggrammy",
+      call_aria: "致电 Bbanggrammy",
+      lang_aria: "选择语言",
+      hero_eyebrow: "论岘洞 · 无麸质甜品咖啡店",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(邦格拉米 · 빵그라미)",
+      hero_sub: "用米粉和木薯粉烤成的<b>外酥内糯</b>无麸质甜品<br>每天在店里现烤。可外带、外卖、团体订购。",
+      nodough1: "无<em>面粉</em>",
+      nodough2: "无<em>牛奶</em>",
+      nodough3: "无<em>鸡蛋</em>",
+      hero_call: "电话咨询",
+      hero_catering: "团体订购咨询",
+      hero_alt: "Bbanggrammy 无麸质甜品拼盘",
+      ribbon1: "外酥内糯 无麸质",
+      ribbon2: "8 种口味",
+      ribbon3: "每日现烤 无麸质",
+      ribbon4: "企业活动上门 · 团体订购",
+      menu_kicker: "MENU",
+      menu_h2: "招牌口味 8 种",
+      menu_p: "按喜欢的口味，单个或成套挑选。",
+      i1n: "红豆",
+      i1d: "香甜红豆配<br>香脆葵花籽",
+      i2n: "卡仕达",
+      i2d: "满口柔滑的<br>卡仕达奶油",
+      i3n: "香肠",
+      i3d: "Q 弹面包裹着<br>整根香肠",
+      i4n: "披萨",
+      i4d: "意式辣肠、甜玉米、橄榄<br>搭配番茄酱",
+      i5n: "芝士",
+      i5d: "拉丝香浓的<br>马苏里拉",
+      i6n: "巧克力",
+      i6d: "浓郁高级甘纳许<br>搭配香烤花生碎",
+      i7n: "迷你蛋",
+      i7d: "酱香卤制的<br>三颗鹌鹑蛋",
+      i8n: "火鸡辣味",
+      i8d: "像原版一样火爆<br>甜辣上瘾的火鸡味",
+      menu_note: "<b>点按照片可放大查看。</b>价格、配料与过敏原信息请向门店咨询。",
+      why_kicker: "WHY",
+      why_h2: "是面包，却没有面粉",
+      why_p: "吃着舒服的无麸质小食。面团也在店里现做。",
+      f1t: "米粉面团",
+      f1d: "用米粉代替面粉和面。",
+      f2t: "木薯淀粉",
+      f2d: "带来外酥内糯的口感。",
+      f3t: "不含牛奶·鸡蛋",
+      f3d: "无负担、吃着舒服的小食。",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ 近期企业公益活动 · 2 小时现场现做 300 人份",
+      cat_h2: "企业活动上门 · 团体订购",
+      cat_lead: "研讨会茶点、公司福利零食、活动伴手礼。<br>我们到现场现烤。",
+      cat_l1: "<b>企业福利 · 研讨会茶点</b> — 会议、工作坊零食",
+      cat_l2: "<b>现场上门制作</b> — 在会场直接烘烤的甜品",
+      cat_l3: "<b>伴手礼 · 礼盒包装</b> — 定制单品或套装包装",
+      cat_l4: "<b>一般纳税人</b> — 可开具税务发票和报价单",
+      cat_note: "<b>时间与数量都可以商量。</b><br>告诉我们日期、人数和预算，我们会给出定制报价。<br>最低订购量与可上门区域请电话咨询。",
+      cat_call: "电话咨询",
+      cat_sms: "短信咨询",
+      cat_alt: "木桌上盘中的 Bbanggrammy 甜品",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "顾客的真实一句话",
+      rev_p: "外卖、外带、送礼——都来自亲自尝过的人。",
+      r1src: "Coupang Eats 真实评价 · 个人",
+      r1q: "“很特别也很好吃！<br>无麸质，感觉会经常点”",
+      r2src: "Baemin 真实评价 · 公司零食",
+      r2q: "“开会时吃<br>真的刚刚好”",
+      r3src: "Naver 真实评价 · 外带·送礼",
+      r3q: "“装在刚好的纸包装里<br>送礼也很合适”",
+      store_kicker: "VISIT",
+      store_h2: "门店信息与咨询",
+      store_p: "本店无堂食，仅提供外带与外卖。<br>来之前打个电话，我们会先烤好。",
+      way_h3: "怎么来",
+      addr_main: "首尔特别市 江南区 江南大路122街 50, 102号",
+      addr_small: "论岘小学正门正对面<br>新盆唐线 论岘站3号出口 521m<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "在 Naver Place 查看",
+      hours_h3: "营业时间",
+      dow_wd: "平日",
+      dow_sat: "周六",
+      dow_sun: "周日",
+      dow_closed: "休息",
+      contact_h3: "咨询",
+      contact_call_t: "可电话 / 短信",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy Place",
+      insta_t: "Instagram 私信",
+      deliv_h3: "外卖平台下单",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "立即下单",
+      quick_aria: "快速咨询",
+      quick_call: "电话",
+      quick_sms: "短信",
+      quick_insta: "Instagram",
+      lb_aria: "放大查看菜单照片",
+      lb_close_aria: "关闭",
+      lb_suffix: " · 无麸质",
+      close_h2: "团体茶点，一次咨询搞定",
+      close_p: "企业活动 · 研讨会 · 伴手礼<br>告诉我们日期和人数，立刻报价。",
+      close_btn: "致电 0505-365-9999",
+      foot_desc: "论岘洞无麸质甜品",
+      foot_addr: "首尔特别市 江南区 江南大路122街 50, 102号",
+      foot_hours: "平日 15:00–02:00 · 周六 15:00–22:00 · 周日 休息",
+      toast_sms: "请发短信至 0505-365-9999"
+    },
+
+    "zh-TW": {
+      doc_title: "Bbanggrammy — 首爾論峴洞無麩質甜點店",
+      brand_sub: "GLUTEN FREE · 論峴洞",
+      brand_name: "Bbanggrammy",
+      call_aria: "致電 Bbanggrammy",
+      lang_aria: "選擇語言",
+      hero_eyebrow: "論峴洞 · 無麩質甜點咖啡店",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(邦格拉米 · 빵그라미)",
+      hero_sub: "以米粉與樹薯粉烤成的<b>外酥內Q</b>無麩質甜點<br>每天在店內現烤。可外帶、外送、團體訂購。",
+      nodough1: "不含<em>麵粉</em>",
+      nodough2: "不含<em>牛奶</em>",
+      nodough3: "不含<em>雞蛋</em>",
+      hero_call: "電話詢問",
+      hero_catering: "團體訂購洽詢",
+      hero_alt: "Bbanggrammy 無麩質甜點拼盤",
+      ribbon1: "外酥內Q 無麩質",
+      ribbon2: "8 種口味",
+      ribbon3: "每日現烤 無麩質",
+      ribbon4: "企業活動外燴 · 團體訂購",
+      menu_kicker: "MENU",
+      menu_h2: "招牌口味 8 種",
+      menu_p: "依喜歡的口味，單顆或整組挑選。",
+      i1n: "紅豆",
+      i1d: "香甜紅豆配上<br>香脆葵花籽",
+      i2n: "卡士達",
+      i2d: "滿口柔滑的<br>卡士達奶油",
+      i3n: "香腸",
+      i3d: "Q 彈麵包裹著<br>整根香腸",
+      i4n: "披薩",
+      i4d: "義式臘腸、甜玉米、橄欖<br>搭配番茄醬",
+      i5n: "起司",
+      i5d: "牽絲香濃的<br>莫札瑞拉起司",
+      i6n: "巧克力",
+      i6d: "濃郁頂級甘納許<br>搭配香烤花生碎",
+      i7n: "迷你蛋",
+      i7d: "醬香滷製的<br>三顆鵪鶉蛋",
+      i8n: "火辣雞",
+      i8d: "像原版一樣火辣<br>甜辣涮嘴的火辣雞",
+      menu_note: "<b>點一下照片就能放大看。</b>價格、原料與過敏原資訊請向門市詢問。",
+      why_kicker: "WHY",
+      why_h2: "是麵包，卻沒有麵粉",
+      why_p: "吃起來舒服的無麩質點心。麵糰也在店裡現做。",
+      f1t: "米粉麵糰",
+      f1d: "以米粉代替麵粉揉製。",
+      f2t: "樹薯澱粉",
+      f2d: "造就外酥內Q的口感。",
+      f3t: "無牛奶・無雞蛋",
+      f3d: "沒有負擔、吃起來舒服的點心。",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ 近期企業公益活動 · 2 小時現場現做 300 人份",
+      cat_h2: "企業活動外燴 · 團體訂購",
+      cat_lead: "研討會茶點、公司福利點心、活動伴手禮。<br>我們到現場現烤。",
+      cat_l1: "<b>企業福利 · 研討會茶點</b> — 會議、工作坊點心",
+      cat_l2: "<b>現場外燴製作</b> — 在會場直接烘烤的甜點",
+      cat_l3: "<b>伴手禮 · 禮盒包裝</b> — 客製單顆或整組包裝",
+      cat_l4: "<b>一般納稅人</b> — 可開立稅金計算書與報價單",
+      cat_note: "<b>時間與數量都可以討論。</b><br>告訴我們日期、人數與預算，我們會提供專屬報價。<br>最低數量與可外燴地區請電話詢問。",
+      cat_call: "電話洽詢",
+      cat_sms: "簡訊詢問",
+      cat_alt: "木桌上盤中的 Bbanggrammy 甜點",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "顧客真實的一句話",
+      rev_p: "外送、外帶、送禮——都來自親自嚐過的人。",
+      r1src: "Coupang Eats 真實評價 · 個人",
+      r1q: "“很特別又好吃！<br>無麩質，感覺會常常點”",
+      r2src: "Baemin 真實評價 · 公司點心",
+      r2q: "“開會時吃<br>真的很剛好”",
+      r3src: "Naver 真實評價 · 外帶·送禮",
+      r3q: "“裝在剛剛好的紙包裝裡<br>送禮也很合適”",
+      store_kicker: "VISIT",
+      store_h2: "門市資訊與聯絡",
+      store_p: "本店無內用，僅提供外帶與外送。<br>來店前先來電，我們會先烤好。",
+      way_h3: "怎麼來",
+      addr_main: "首爾特別市 江南區 江南大路122街 50, 102號",
+      addr_small: "論峴國小正門正對面<br>新盆唐線 論峴站3號出口 521m<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "在 Naver Place 查看",
+      hours_h3: "營業時間",
+      dow_wd: "平日",
+      dow_sat: "週六",
+      dow_sun: "週日",
+      dow_closed: "公休",
+      contact_h3: "聯絡",
+      contact_call_t: "可電話 / 簡訊",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy Place",
+      insta_t: "IG 私訊",
+      deliv_h3: "外送平台訂購",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "立即訂購",
+      quick_aria: "快速聯絡",
+      quick_call: "電話",
+      quick_sms: "簡訊",
+      quick_insta: "IG",
+      lb_aria: "放大查看菜單照片",
+      lb_close_aria: "關閉",
+      lb_suffix: " · 無麩質",
+      close_h2: "團體點心，一次洽詢就好",
+      close_p: "企業活動 · 研討會 · 伴手禮<br>只要告訴我們日期與人數，立刻報價。",
+      close_btn: "致電 0505-365-9999",
+      foot_desc: "論峴洞無麩質甜點",
+      foot_addr: "首爾特別市 江南區 江南大路122街 50, 102號",
+      foot_hours: "平日 15:00–02:00 · 週六 15:00–22:00 · 週日 公休",
+      toast_sms: "請傳簡訊至 0505-365-9999"
+    },
+
+    es: {
+      doc_title: "Bbanggrammy — Cafetería de postres sin gluten, Nonhyeon-dong",
+      brand_sub: "SIN GLUTEN · Nonhyeon",
+      brand_name: "Bbanggrammy",
+      call_aria: "Llamar a Bbanggrammy",
+      lang_aria: "Elegir idioma",
+      hero_eyebrow: "Nonhyeon-dong · Cafetería de postres sin gluten",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(빵그라미 · Korean Name)",
+      hero_sub: "Postres sin gluten horneados con harina de arroz y tapioca: <b>crujientes por fuera, tiernos por dentro</b><br>Horneados a diario en nuestra tienda. Para llevar, a domicilio y pedidos para grupos.",
+      nodough1: "Sin <em>harina de trigo</em>",
+      nodough2: "Sin <em>leche</em>",
+      nodough3: "Sin <em>huevo</em>",
+      hero_call: "Llámanos",
+      hero_catering: "Pedido grupal",
+      hero_alt: "Surtido de postres sin gluten de Bbanggrammy",
+      ribbon1: "Crujiente fuera, tierno dentro",
+      ribbon2: "8 sabores",
+      ribbon3: "Sin gluten, horneado a diario",
+      ribbon4: "Catering en eventos · pedidos grupales",
+      menu_kicker: "MENU",
+      menu_h2: "Nuestros 8 sabores estrella",
+      menu_p: "Elige tu sabor favorito, por unidad o en set.",
+      i1n: "Pasta de judía roja",
+      i1d: "Judía roja dulce con<br>pipas de girasol tostadas",
+      i2n: "Crema pastelera",
+      i2d: "Crema pastelera sedosa<br>en cada bocado",
+      i3n: "Salchicha",
+      i3d: "Una salchicha entera envuelta<br>en pan tierno",
+      i4n: "Pizza",
+      i4d: "Pepperoni, maíz dulce y aceitunas<br>con salsa de tomate",
+      i5n: "Queso",
+      i5d: "Mozzarella fundente<br>que se estira",
+      i6n: "Chocolate",
+      i6d: "Ganache premium intensa<br>con cacahuete tostado",
+      i7n: "Huevo mini",
+      i7d: "Tres huevos de codorniz<br>estofados en soja",
+      i8n: "Buldak (pollo picante)",
+      i8d: "Picante y agridulce,<br>como el original",
+      menu_note: "<b>Toca una foto para verla en grande.</b> Consulta precios, ingredientes y alérgenos en la tienda.",
+      why_kicker: "WHY",
+      why_h2: "Es pan, pero sin harina de trigo",
+      why_p: "Un capricho sin gluten que sienta bien. Preparamos la masa en la tienda.",
+      f1t: "Masa de harina de arroz",
+      f1d: "Usamos harina de arroz en lugar de trigo.",
+      f2t: "Almidón de tapioca",
+      f2d: "Logra el exterior crujiente y el interior tierno.",
+      f3t: "Sin leche ni huevo",
+      f3d: "Un aperitivo ligero y fácil de digerir.",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ Recientemente: evento solidario de empresa · 300 raciones cocinadas in situ en 2 horas",
+      cat_h2: "Eventos de empresa y pedidos grupales",
+      cat_lead: "Aperitivos para seminarios, meriendas de oficina y detalles para eventos.<br>Horneamos directamente en el lugar.",
+      cat_l1: "<b>Bienestar corporativo · aperitivos de seminario</b> — para reuniones y talleres",
+      cat_l2: "<b>Horneado in situ</b> — postres horneados en tu evento",
+      cat_l3: "<b>Detalles · envoltorio de regalo</b> — packaging individual o en set",
+      cat_l4: "<b>Empresa con IVA</b> — emitimos facturas y presupuestos",
+      cat_note: "<b>El horario y la cantidad se adaptan a tu evento.</b><br>Dinos fecha, número de personas y presupuesto y te enviamos un presupuesto a medida.<br>Consulta por teléfono el pedido mínimo y las zonas a las que podemos ir.",
+      cat_call: "Llámanos",
+      cat_sms: "Escríbenos",
+      cat_alt: "Una bandeja de postres de Bbanggrammy sobre una mesa de madera",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "Una frase de clientes reales",
+      rev_p: "Reparto, para llevar y regalos: opiniones de quienes ya los han probado.",
+      r1src: "Reseña real de Coupang Eats · particular",
+      r1q: "“¡Original y delicioso!<br>Al ser sin gluten, creo que pediré a menudo”",
+      r2src: "Reseña real de Baemin · merienda de oficina",
+      r2q: "“Perfecto para picar<br>durante una reunión”",
+      r3src: "Reseña real de Naver · para llevar y regalo",
+      r3q: "“Bien colocado en un envoltorio de papel justo<br>ideal también para regalar”",
+      store_kicker: "VISIT",
+      store_h2: "Visítanos",
+      store_p: "Somos una tienda sin salón, solo para llevar y a domicilio.<br>Llama antes y lo tendremos horneado.",
+      way_h3: "Cómo llegar",
+      addr_main: "50 Gangnam-daero 122-gil, local 102, Gangnam-gu, Seúl",
+      addr_small: "Justo enfrente de la puerta principal del colegio Nonhyeon<br>A 521 m de la salida 3 de la estación Nonhyeon (línea Shinbundang)<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "Ver en Naver Place",
+      hours_h3: "Horario",
+      dow_wd: "Entre semana",
+      dow_sat: "Sábado",
+      dow_sun: "Domingo",
+      dow_closed: "Cerrado",
+      contact_h3: "Contacto",
+      contact_call_t: "Llamada o mensaje",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy en Naver",
+      insta_t: "DM de Instagram",
+      deliv_h3: "Pedir en apps de reparto",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "Pedir ahora",
+      quick_aria: "Contacto rápido",
+      quick_call: "Llamar",
+      quick_sms: "Mensaje",
+      quick_insta: "Instagram",
+      lb_aria: "Ver la foto del menú en grande",
+      lb_close_aria: "Cerrar",
+      lb_suffix: " · sin gluten",
+      close_h2: "¿Merienda para un grupo? Consúltanos.",
+      close_p: "Eventos de empresa · seminarios · detalles<br>Dinos la fecha y el número de personas y te damos precio.",
+      close_btn: "Llamar al 0505-365-9999",
+      foot_desc: "Postres sin gluten en Nonhyeon-dong",
+      foot_addr: "50 Gangnam-daero 122-gil, local 102, Gangnam-gu, Seúl",
+      foot_hours: "Lun–Vie 15:00–02:00 · Sáb 15:00–22:00 · Dom cerrado",
+      toast_sms: "Escríbenos un mensaje al 0505-365-9999"
+    },
+
+    th: {
+      doc_title: "Bbanggrammy — คาเฟ่ขนมไม่มีกลูเตน นนฮยอนดง",
+      brand_sub: "กลูเตนฟรี · นนฮยอน",
+      brand_name: "Bbanggrammy",
+      call_aria: "โทรหา Bbanggrammy",
+      lang_aria: "เลือกภาษา",
+      hero_eyebrow: "นนฮยอนดง · คาเฟ่ขนมไม่มีกลูเตน",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(ปังกรามี · 빵그라미)",
+      hero_sub: "ขนมไม่มีกลูเตนอบจากแป้งข้าวเจ้าและแป้งมันสำปะหลัง <b>กรอบนอกนุ่มหนึบใน</b><br>อบสดใหม่ที่ร้านทุกวัน รับหิ้ว ส่งเดลิเวอรี และสั่งเป็นชุดสำหรับหมู่คณะได้",
+      nodough1: "ไร้<em>แป้งสาลี</em>",
+      nodough2: "ไร้<em>นม</em>",
+      nodough3: "ไร้<em>ไข่</em>",
+      hero_call: "โทรสอบถาม",
+      hero_catering: "ปรึกษาสั่งหมู่คณะ",
+      hero_alt: "ขนมไม่มีกลูเตนหลากหลายของ Bbanggrammy",
+      ribbon1: "กรอบนอกนุ่มใน ไม่มีกลูเตน",
+      ribbon2: "8 รสชาติ",
+      ribbon3: "อบสดใหม่ทุกวัน",
+      ribbon4: "ออกบูธงานบริษัท · สั่งหมู่คณะ",
+      menu_kicker: "MENU",
+      menu_h2: "เมนูซิกเนเจอร์ 8 รส",
+      menu_p: "เลือกได้ตามชอบ ตั้งแต่ชิ้นเดียวจนถึงแบบเซต",
+      i1n: "ถั่วแดง",
+      i1d: "ถั่วแดงหวานมัน<br>โรยเมล็ดทานตะวันคั่วหอม",
+      i2n: "คัสตาร์ด",
+      i2d: "ครีมคัสตาร์ดนุ่มละมุน<br>เต็มคำ",
+      i3n: "ไส้กรอก",
+      i3d: "ไส้กรอกทั้งแท่ง<br>ในแป้งหนึบหนับ",
+      i4n: "พิซซ่า",
+      i4d: "เปปเปอโรนี ข้าวโพดหวาน มะกอก<br>กับซอสมะเขือเทศ",
+      i5n: "ชีส",
+      i5d: "มอสซาเรลลายืด<br>มันเค็มกลมกล่อม",
+      i6n: "ช็อกโกแลต",
+      i6d: "กานาชพรีเมียมเข้มข้น<br>กับถั่วลิสงคั่ว",
+      i7n: "ไข่นกกระทา",
+      i7d: "ไข่นกกระทา 3 ฟอง<br>เคี่ยวซีอิ๊วหอมอร่อย",
+      i8n: "ไก่เผ็ดบูลดัก",
+      i8d: "เผ็ดร้อนถึงเครื่อง<br>หวานเผ็ดแบบบูลดักต้นตำรับ",
+      menu_note: "<b>แตะที่รูปเพื่อดูขนาดใหญ่ขึ้นได้</b> สอบถามราคา ส่วนผสม และข้อมูลการแพ้อาหารได้ที่ร้าน",
+      why_kicker: "WHY",
+      why_h2: "เป็นขนมปัง แต่ไม่มีแป้งสาลี",
+      why_p: "ขนมไม่มีกลูเตนที่กินแล้วสบายท้อง เริ่มนวดแป้งเองที่ร้าน",
+      f1t: "แป้งข้าวเจ้า",
+      f1d: "ใช้แป้งข้าวเจ้าแทนแป้งสาลี",
+      f2t: "แป้งมันสำปะหลัง",
+      f2d: "ให้สัมผัสกรอบนอกและหนึบใน",
+      f3t: "ไม่มีนม ไม่มีไข่",
+      f3d: "ขนมกินง่าย สบายท้อง",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ ล่าสุด: งานกิจกรรมเพื่อสังคมของบริษัท · ทำสดหน้างาน 300 ที่ ใน 2 ชั่วโมง",
+      cat_h2: "ออกบูธงานบริษัท · สั่งหมู่คณะ",
+      cat_lead: "ขนมรับรองงานสัมมนา ขนมสวัสดิการพนักงาน ไปจนถึงของที่ระลึกงานอีเวนต์<br>เราอบสดที่หน้างานให้เลย",
+      cat_l1: "<b>สวัสดิการบริษัท · ขนมรับรองสัมมนา</b> — ของว่างในประชุมและเวิร์กช็อป",
+      cat_l2: "<b>อบสดนอกสถานที่</b> — ขนมอบที่หน้างานโดยตรง",
+      cat_l3: "<b>ของที่ระลึก · ห่อของขวัญ</b> — ห่อแยกชิ้นหรือเป็นเซตตามต้องการ",
+      cat_l4: "<b>ผู้ประกอบการจด VAT</b> — ออกใบกำกับภาษีและใบเสนอราคาได้",
+      cat_note: "<b>เวลาและจำนวนปรับให้เข้ากับงานได้</b><br>แจ้งวันที่ จำนวนคน และงบประมาณ แล้วเราจะเสนอราคาให้เหมาะกับงาน<br>สอบถามจำนวนขั้นต่ำและพื้นที่ที่ไปได้ทางโทรศัพท์",
+      cat_call: "โทรปรึกษา",
+      cat_sms: "ส่งข้อความสอบถาม",
+      cat_alt: "ขนมของ Bbanggrammy จัดใส่จานบนโต๊ะไม้",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "หนึ่งบรรทัดจากลูกค้าจริง",
+      rev_p: "ทั้งเดลิเวอรี รับหิ้ว และของขวัญ — รีวิวจากคนที่ได้ลองจริง",
+      r1src: "รีวิวจริงจาก Coupang Eats · บุคคลทั่วไป",
+      r1q: "“แปลกใหม่และอร่อย!<br>ไม่มีกลูเตนเลยน่าจะสั่งบ่อย”",
+      r2src: "รีวิวจริงจาก Baemin · ขนมในออฟฟิศ",
+      r2q: "“ทานระหว่างประชุม<br>เหมาะมากจริง ๆ”",
+      r3src: "รีวิวจริงจาก Naver · รับหิ้วและของขวัญ",
+      r3q: "“จัดใส่กระดาษห่อพอดี ๆ<br>ให้เป็นของขวัญก็ดีมาก”",
+      store_kicker: "VISIT",
+      store_h2: "ข้อมูลร้านและติดต่อ",
+      store_p: "ร้านไม่มีที่นั่งสำหรับทานที่ร้าน เน้นรับหิ้วและเดลิเวอรี<br>โทรมาล่วงหน้าแล้วเราจะอบรอไว้ให้",
+      way_h3: "การเดินทาง",
+      addr_main: "50 ถนนคังนัมแดโร 122-กิล ห้อง 102 เขตคังนัม โซล",
+      addr_small: "ตรงข้ามประตูหน้าโรงเรียนประถมนนฮยอน<br>จากทางออก 3 สถานีนนฮยอน (สายชินบุนดัง) 521 ม.<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "ดูใน Naver Place",
+      hours_h3: "เวลาเปิด-ปิด",
+      dow_wd: "วันธรรมดา",
+      dow_sat: "เสาร์",
+      dow_sun: "อาทิตย์",
+      dow_closed: "หยุด",
+      contact_h3: "ติดต่อ",
+      contact_call_t: "โทร / ข้อความ",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy บน Naver",
+      insta_t: "DM Instagram",
+      deliv_h3: "สั่งผ่านแอปเดลิเวอรี",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "สั่งเลย",
+      quick_aria: "ติดต่อด่วน",
+      quick_call: "โทร",
+      quick_sms: "ข้อความ",
+      quick_insta: "IG",
+      lb_aria: "ดูรูปเมนูขนาดใหญ่",
+      lb_close_aria: "ปิด",
+      lb_suffix: " · ไม่มีกลูเตน",
+      close_h2: "ขนมหมู่คณะ ปรึกษาได้ในครั้งเดียว",
+      close_p: "งานบริษัท · สัมมนา · ของที่ระลึก<br>แจ้งแค่วันที่และจำนวนคน เราออกใบเสนอราคาให้ทันที",
+      close_btn: "โทร 0505-365-9999",
+      foot_desc: "ขนมไม่มีกลูเตนย่านนนฮยอนดง",
+      foot_addr: "50 ถนนคังนัมแดโร 122-กิล ห้อง 102 เขตคังนัม โซล",
+      foot_hours: "จ–ศ 15:00–02:00 · ส 15:00–22:00 · อา หยุด",
+      toast_sms: "ส่งข้อความมาที่ 0505-365-9999"
+    },
+
+    vi: {
+      doc_title: "Bbanggrammy — Tiệm bánh tráng miệng không gluten, Nonhyeon-dong",
+      brand_sub: "KHÔNG GLUTEN · Nonhyeon",
+      brand_name: "Bbanggrammy",
+      call_aria: "Gọi cho Bbanggrammy",
+      lang_aria: "Chọn ngôn ngữ",
+      hero_eyebrow: "Nonhyeon-dong · Tiệm bánh tráng miệng không gluten",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(빵그라미 · Korean Name)",
+      hero_sub: "Bánh không gluten nướng từ bột gạo và bột năng: <b>giòn bên ngoài, dẻo dai bên trong</b><br>Nướng mới mỗi ngày tại tiệm. Có mang đi, giao hàng và đặt theo nhóm.",
+      nodough1: "Không <em>bột mì</em>",
+      nodough2: "Không <em>sữa</em>",
+      nodough3: "Không <em>trứng</em>",
+      hero_call: "Gọi điện hỏi",
+      hero_catering: "Tư vấn đặt nhóm",
+      hero_alt: "Các loại bánh không gluten của Bbanggrammy",
+      ribbon1: "Giòn ngoài, dẻo trong",
+      ribbon2: "8 vị",
+      ribbon3: "Không gluten, nướng mới mỗi ngày",
+      ribbon4: "Đến tận nơi · đặt theo nhóm",
+      menu_kicker: "MENU",
+      menu_h2: "8 vị đặc trưng",
+      menu_p: "Chọn vị bạn thích, mua lẻ hay theo set đều được.",
+      i1n: "Đậu đỏ",
+      i1d: "Đậu đỏ ngọt bùi<br>rắc hạt hướng dương rang",
+      i2n: "Kem trứng",
+      i2d: "Kem custard mềm mịn<br>đầy miệng",
+      i3n: "Xúc xích",
+      i3d: "Cả cây xúc xích<br>trong vỏ bánh dai",
+      i4n: "Pizza",
+      i4d: "Pepperoni, ngô ngọt, ô liu<br>cùng sốt cà chua",
+      i5n: "Phô mai",
+      i5d: "Mozzarella kéo sợi<br>béo thơm",
+      i6n: "Sô cô la",
+      i6d: "Ganache cao cấp đậm đà<br>cùng đậu phộng rang",
+      i7n: "Trứng cút",
+      i7d: "Ba quả trứng cút<br>kho nước tương",
+      i8n: "Gà cay Buldak",
+      i8d: "Cay nồng như bản gốc<br>ngọt cay cuốn vị",
+      menu_note: "<b>Chạm vào ảnh để xem lớn hơn.</b> Vui lòng hỏi tại tiệm về giá, nguyên liệu và thông tin dị ứng.",
+      why_kicker: "WHY",
+      why_h2: "Là bánh mì, nhưng không có bột mì",
+      why_p: "Món ăn vặt không gluten, dễ chịu cho bụng. Nhào bột ngay tại tiệm.",
+      f1t: "Bột nhào gạo",
+      f1d: "Dùng bột gạo thay cho bột mì.",
+      f2t: "Tinh bột năng",
+      f2d: "Tạo độ giòn bên ngoài, dẻo bên trong.",
+      f3t: "Không sữa, không trứng",
+      f3d: "Món ăn vặt nhẹ nhàng, dễ chịu.",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ Gần đây: sự kiện từ thiện của doanh nghiệp · làm tại chỗ 300 phần trong 2 giờ",
+      cat_h2: "Sự kiện doanh nghiệp · đặt theo nhóm",
+      cat_lead: "Trà bánh hội thảo, đồ ăn vặt phúc lợi, quà tặng sự kiện.<br>Chúng tôi nướng ngay tại địa điểm.",
+      cat_l1: "<b>Phúc lợi công ty · trà bánh hội thảo</b> — cho cuộc họp, workshop",
+      cat_l2: "<b>Nướng tại chỗ</b> — bánh nướng trực tiếp tại sự kiện",
+      cat_l3: "<b>Quà tặng · gói quà</b> — gói riêng hoặc theo set",
+      cat_l4: "<b>Doanh nghiệp nộp VAT</b> — xuất hóa đơn và báo giá",
+      cat_note: "<b>Thời gian và số lượng có thể thương lượng.</b><br>Cho chúng tôi biết ngày, số người và ngân sách để nhận báo giá riêng.<br>Vui lòng gọi điện hỏi về số lượng tối thiểu và khu vực có thể đến.",
+      cat_call: "Gọi tư vấn",
+      cat_sms: "Nhắn tin hỏi",
+      cat_alt: "Đĩa bánh của Bbanggrammy trên bàn gỗ",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "Một câu từ khách thật",
+      rev_p: "Từ giao hàng, mang đi đến quà tặng — đánh giá của người đã ăn thử.",
+      r1src: "Đánh giá thật trên Coupang Eats · cá nhân",
+      r1q: "“Lạ miệng và ngon!<br>Không gluten nên chắc tôi sẽ đặt thường xuyên”",
+      r2src: "Đánh giá thật trên Baemin · đồ ăn công ty",
+      r2q: "“Ăn trong lúc họp<br>thật sự rất hợp”",
+      r3src: "Đánh giá thật trên Naver · mang đi và quà tặng",
+      r3q: "“Đóng gói giấy vừa vặn gọn gàng<br>làm quà cũng rất được”",
+      store_kicker: "VISIT",
+      store_h2: "Thông tin tiệm & liên hệ",
+      store_p: "Tiệm không có chỗ ngồi, chỉ bán mang đi và giao hàng.<br>Gọi trước khi đến, chúng tôi sẽ nướng sẵn.",
+      way_h3: "Đường đến",
+      addr_main: "50 Gangnam-daero 122-gil, phòng 102, Gangnam-gu, Seoul",
+      addr_small: "Ngay đối diện cổng chính Trường Tiểu học Nonhyeon<br>Cách cửa ra số 3 ga Nonhyeon (tuyến Shinbundang) 521 m<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "Xem trên Naver Place",
+      hours_h3: "Giờ mở cửa",
+      dow_wd: "Ngày thường",
+      dow_sat: "Thứ Bảy",
+      dow_sun: "Chủ Nhật",
+      dow_closed: "Nghỉ",
+      contact_h3: "Liên hệ",
+      contact_call_t: "Gọi / nhắn tin",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy trên Naver",
+      insta_t: "DM Instagram",
+      deliv_h3: "Đặt qua app giao hàng",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "Đặt ngay",
+      quick_aria: "Liên hệ nhanh",
+      quick_call: "Gọi",
+      quick_sms: "Nhắn tin",
+      quick_insta: "Instagram",
+      lb_aria: "Xem ảnh menu lớn hơn",
+      lb_close_aria: "Đóng",
+      lb_suffix: " · không gluten",
+      close_h2: "Đồ ăn vặt cho nhóm, tư vấn một lần",
+      close_p: "Sự kiện công ty · hội thảo · quà tặng<br>Chỉ cần cho biết ngày và số người, chúng tôi báo giá ngay.",
+      close_btn: "Gọi 0505-365-9999",
+      foot_desc: "Bánh tráng miệng không gluten ở Nonhyeon-dong",
+      foot_addr: "50 Gangnam-daero 122-gil, phòng 102, Gangnam-gu, Seoul",
+      foot_hours: "T2–T6 15:00–02:00 · T7 15:00–22:00 · CN nghỉ",
+      toast_sms: "Vui lòng nhắn tin tới 0505-365-9999"
+    },
+
+    fr: {
+      doc_title: "Bbanggrammy — Pâtisseries sans gluten, Nonhyeon-dong",
+      brand_sub: "SANS GLUTEN · Nonhyeon",
+      brand_name: "Bbanggrammy",
+      call_aria: "Appeler Bbanggrammy",
+      lang_aria: "Choisir la langue",
+      hero_eyebrow: "Nonhyeon-dong · Café de pâtisseries sans gluten",
+      hero_title: "Bbanggrammy",
+      hero_alias: "(빵그라미 · Korean Name)",
+      hero_sub: "Des douceurs sans gluten cuites à la farine de riz et au tapioca : <b>croustillantes dehors, fondantes dedans</b><br>Cuits chaque jour en boutique. À emporter, en livraison et en commande groupée.",
+      nodough1: "Sans <em>farine de blé</em>",
+      nodough2: "Sans <em>lait</em>",
+      nodough3: "Sans <em>œuf</em>",
+      hero_call: "Nous appeler",
+      hero_catering: "Devis groupé",
+      hero_alt: "Assortiment de pâtisseries sans gluten de Bbanggrammy",
+      ribbon1: "Croustillant dehors, fondant dedans",
+      ribbon2: "8 saveurs",
+      ribbon3: "Sans gluten, cuit chaque jour",
+      ribbon4: "Traiteur événementiel · commandes groupées",
+      menu_kicker: "MENU",
+      menu_h2: "Nos 8 saveurs signature",
+      menu_p: "Choisissez votre saveur, à l’unité ou en coffret.",
+      i1n: "Haricot rouge",
+      i1d: "Pâte de haricot rouge douce<br>et graines de tournesol torréfiées",
+      i2n: "Crème pâtissière",
+      i2d: "Une crème pâtissière<br>fondante à chaque bouchée",
+      i3n: "Saucisse",
+      i3d: "Une saucisse entière<br>dans un pain moelleux",
+      i4n: "Pizza",
+      i4d: "Pepperoni, maïs doux et olives<br>sur sauce tomate",
+      i5n: "Fromage",
+      i5d: "Mozzarella fondante<br>qui file à souhait",
+      i6n: "Chocolat",
+      i6d: "Ganache premium intense<br>et éclats de cacahuète grillée",
+      i7n: "Mini œuf",
+      i7d: "Trois œufs de caille<br>mijotés au soja",
+      i8n: "Buldak (poulet piquant)",
+      i8d: "Aussi relevé que l’original,<br>sucré-piquant addictif",
+      menu_note: "<b>Touchez une photo pour l’agrandir.</b> Prix, ingrédients et allergènes : renseignez-vous en boutique.",
+      why_kicker: "WHY",
+      why_h2: "Du pain, mais sans farine de blé",
+      why_p: "Une gourmandise sans gluten qui se digère facilement. La pâte est préparée en boutique.",
+      f1t: "Pâte à la farine de riz",
+      f1d: "La farine de riz remplace le blé.",
+      f2t: "Fécule de tapioca",
+      f2d: "Pour un extérieur croustillant et un cœur fondant.",
+      f3t: "Sans lait ni œuf",
+      f3d: "Une gourmandise légère, sans inquiétude.",
+      cat_kicker: "CATERING · B2B",
+      cat_badge: "✨ Récemment : événement solidaire d’entreprise · 300 portions cuites sur place en 2 heures",
+      cat_h2: "Événements d’entreprise et commandes groupées",
+      cat_lead: "Pauses gourmandes de séminaire, goûters au bureau, cadeaux d’événement.<br>Nous cuisons sur place.",
+      cat_l1: "<b>Bien-être en entreprise · pauses séminaire</b> — pour réunions et ateliers",
+      cat_l2: "<b>Cuisson sur place</b> — des desserts cuits sur votre événement",
+      cat_l3: "<b>Cadeaux · emballage</b> — emballage à l’unité ou en coffret",
+      cat_l4: "<b>Entreprise assujettie à la TVA</b> — factures et devis fournis",
+      cat_note: "<b>Horaires et quantités à convenir ensemble.</b><br>Indiquez-nous la date, le nombre de personnes et le budget : nous vous envoyons un devis sur mesure.<br>Appelez-nous pour la commande minimum et les zones de déplacement.",
+      cat_call: "Appeler",
+      cat_sms: "Envoyer un SMS",
+      cat_alt: "Un plateau de pâtisseries Bbanggrammy sur une table en bois",
+      rev_kicker: "REVIEWS · ★ 5.0",
+      rev_h2: "Une phrase de vrais clients",
+      rev_p: "Livraison, à emporter, cadeaux : les avis de ceux qui ont goûté.",
+      r1src: "Avis réel Coupang Eats · particulier",
+      r1q: "« Original et délicieux !<br>Sans gluten, je pense que je commanderai souvent »",
+      r2src: "Avis réel Baemin · goûter au bureau",
+      r2q: "« Parfait à grignoter<br>pendant une réunion »",
+      r3src: "Avis réel Naver · à emporter et cadeau",
+      r3q: "« Bien calé dans un emballage papier impeccable,<br>idéal aussi en cadeau »",
+      store_kicker: "VISIT",
+      store_h2: "Nous trouver",
+      store_p: "Boutique sans salle, uniquement à emporter et en livraison.<br>Appelez avant de venir, nous préparerons et cuirons pour vous.",
+      way_h3: "Accès",
+      addr_main: "50 Gangnam-daero 122-gil, bureau 102, Gangnam-gu, Séoul",
+      addr_small: "Juste en face du portail principal de l’école primaire Nonhyeon<br>À 521 m de la sortie 3 de la station Nonhyeon (ligne Shinbundang)<br>서울 강남구 강남대로122길 50, 102호",
+      place_btn: "Voir sur Naver Place",
+      hours_h3: "Horaires",
+      dow_wd: "Semaine",
+      dow_sat: "Samedi",
+      dow_sun: "Dimanche",
+      dow_closed: "Fermé",
+      contact_h3: "Contact",
+      contact_call_t: "Appel / SMS",
+      place_t: "Naver Place",
+      place_n: "Bbanggrammy sur Naver",
+      insta_t: "DM Instagram",
+      deliv_h3: "Commander sur les apps de livraison",
+      deliv_n1: "Baemin",
+      deliv_n2: "Coupang Eats",
+      deliv_n3: "Yogiyo",
+      deliv_order: "Commander",
+      quick_aria: "Contact rapide",
+      quick_call: "Appeler",
+      quick_sms: "SMS",
+      quick_insta: "Instagram",
+      lb_aria: "Agrandir la photo du menu",
+      lb_close_aria: "Fermer",
+      lb_suffix: " · sans gluten",
+      close_h2: "Un goûter pour un groupe ? Parlons-en.",
+      close_p: "Événements d’entreprise · séminaires · cadeaux<br>Indiquez la date et le nombre de personnes, devis immédiat.",
+      close_btn: "Appeler le 0505-365-9999",
+      foot_desc: "Pâtisseries sans gluten à Nonhyeon-dong",
+      foot_addr: "50 Gangnam-daero 122-gil, bureau 102, Gangnam-gu, Séoul",
+      foot_hours: "Lun–Ven 15:00–02:00 · Sam 15:00–22:00 · Dim fermé",
+      toast_sms: "Merci de nous envoyer un SMS au 0505-365-9999"
+    }
+  };
+
+  /* 언어 목록: 뱃지 + 자기 언어 표기 */
+  var LANGS = [
+    { code: "ko", badge: "KR", label: "한국어" },
+    { code: "en", badge: "EN", label: "English" },
+    { code: "ja", badge: "JP", label: "日本語" },
+    { code: "zh-CN", badge: "CN", label: "简体中文" },
+    { code: "zh-TW", badge: "TW", label: "繁體中文" },
+    { code: "es", badge: "ES", label: "Español" },
+    { code: "th", badge: "TH", label: "ไทย" },
+    { code: "vi", badge: "VN", label: "Tiếng Việt" },
+    { code: "fr", badge: "FR", label: "Français" }
+  ];
+
+  var langBox = document.getElementById('lang');
+  var langBtn = document.getElementById('langBtn');
+  var langMenu = document.getElementById('langMenu');
+  var langRow = document.getElementById('langRow');
+  var langCodeEl = document.getElementById('langCode');
+  var current = 'ko';
+  var currentDict = I18N.ko;
+
+  /* ---------- 언어 메뉴 구성 ---------- */
+  LANGS.forEach(function (L) {
+    var b = document.createElement('button');
+    b.className = 'lang-opt';
+    b.type = 'button';
+    b.setAttribute('role', 'option');
+    b.setAttribute('data-code', L.code);
+    b.setAttribute('aria-selected', L.code === 'ko' ? 'true' : 'false');
+    b.setAttribute('lang', L.code);
+    var c = document.createElement('span');
+    c.className = 'code';
+    c.textContent = L.badge;
+    var t = document.createElement('span');
+    t.textContent = L.label;
+    b.appendChild(c);
+    b.appendChild(t);
+    langMenu.appendChild(b);
+
+    /* 데스크톱용 약자 버튼 */
+    var r = document.createElement('button');
+    r.type = 'button';
+    r.setAttribute('data-code', L.code);
+    r.setAttribute('aria-selected', L.code === 'ko' ? 'true' : 'false');
+    r.setAttribute('lang', L.code);
+    r.title = L.label;
+    r.textContent = L.badge;
+    langRow.appendChild(r);
+  });
+
+  function badgeOf(code) {
+    for (var i = 0; i < LANGS.length; i++) {
+      if (LANGS[i].code === code) return LANGS[i].badge;
+    }
+    return 'KR';
+  }
+
+  /* ---------- 언어 적용 ---------- */
+  function applyLang(code) {
+    if (!I18N[code]) code = 'ko';
+    var d = I18N[code];
+    current = code;
+    currentDict = d;
+
+    document.documentElement.setAttribute('lang', code);
+    document.title = d.doc_title;
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (d[k] != null) el.innerHTML = d[k];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (d[k] != null) el.setAttribute('aria-label', d[k]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-alt]'), function (el) {
+      var k = el.getAttribute('data-i18n-alt');
+      if (d[k] != null) el.setAttribute('alt', d[k]);
+    });
+
+    /* 메뉴 사진 대체 텍스트 */
+    Array.prototype.forEach.call(document.querySelectorAll('.menu-card'), function (card) {
+      var nmEl = card.querySelector('.name');
+      var img = card.querySelector('img');
+      if (!nmEl || !img) return;
+      var nm = nmEl.textContent.trim();
+      img.alt = (code === 'ko') ? nm + ' 빵그라미' : nm + ' — Bbanggrammy';
+    });
+
+    langCodeEl.textContent = badgeOf(code);
+    Array.prototype.forEach.call(langMenu.querySelectorAll('.lang-opt'), function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-code') === code ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(langRow.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-code') === code ? 'true' : 'false');
+    });
+  }
+
+  function openMenu() {
+    langMenu.hidden = false;
+    langBox.classList.add('open');
+    langBtn.setAttribute('aria-expanded', 'true');
+    var sel = langMenu.querySelector('[aria-selected="true"]') || langMenu.querySelector('.lang-opt');
+    if (sel) sel.focus();
+  }
+  function closeMenu(backToBtn) {
+    if (langMenu.hidden) return;
+    langMenu.hidden = true;
+    langBox.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+    if (backToBtn) langBtn.focus();
+  }
+
+  langBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (langMenu.hidden) openMenu(); else closeMenu(false);
+  });
+
+  langMenu.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.lang-opt') : null;
+    if (!opt) return;
+    applyLang(opt.getAttribute('data-code'));
+    closeMenu(true);
+  });
+
+  /* 데스크톱 한 줄 버튼 */
+  langRow.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    applyLang(b.getAttribute('data-code'));
+  });
+
+  /* 바깥 영역 클릭 시 닫기 */
+  document.addEventListener('click', function (e) {
+    if (!langMenu.hidden && !langBox.contains(e.target)) closeMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !langMenu.hidden) closeMenu(true);
+  });
+
+  /* 기본 시작 언어는 항상 한국어 */
+  applyLang('ko');
+
+  /* ============================================================
+     문자 링크 안내 · 메뉴 사진 라이트박스
+     ============================================================ */
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   function toast(msg) {
@@ -653,8 +1891,9 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
   }
   document.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
-    a.addEventListener('click', function () { toast('0505-365-9999 로 문자 주세요'); });
+    a.addEventListener('click', function () { toast(currentDict.toast_sms); });
   });
+
   var grid = document.getElementById('menuGrid');
   var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
@@ -663,16 +1902,25 @@
   var lastFocus = null;
   var scrollY = 0;
 
+  function cardMeta(card) {
+    var nmEl = card.querySelector('.name');
+    var dsEl = card.querySelector('.desc');
+    var nm = nmEl ? nmEl.textContent.trim() : '';
+    var ds = dsEl ? dsEl.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() : '';
+    return { name: nm, desc: ds };
+  }
+
   function open(card) {
     lastFocus = card;
     scrollY = window.scrollY || window.pageYOffset || 0;
+    var meta = cardMeta(card);
     lbImg.src = card.getAttribute('data-img');
-    lbImg.alt = card.getAttribute('data-name') + ' 빵그라미 크게 보기';
+    lbImg.alt = meta.name + (current === 'ko' ? ' 빵그라미 크게 보기' : ' — Bbanggrammy');
     lbCap.innerHTML = '';
     var n = document.createElement('span');
-    n.textContent = card.getAttribute('data-name');
+    n.textContent = meta.name;
     var d = document.createElement('small');
-    d.textContent = card.getAttribute('data-desc') + ' · 글루텐프리';
+    d.textContent = meta.desc + currentDict.lb_suffix;
     lbCap.appendChild(n);
     lbCap.appendChild(d);
     lb.hidden = false;
