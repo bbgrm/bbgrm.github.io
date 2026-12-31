@@ -29,7 +29,14 @@ article h2{font-size:24px;margin:34px 0 8px}article p{margin:10px auto;max-width
 .info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:28px auto;max-width:640px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;background:var(--terra);color:#fff;margin:6px}
 .btn.ghost{background:var(--card);color:var(--terra-d);border:1.5px solid var(--terra)}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px 44px;border-top:1px solid var(--line)}</style></head><body>
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px 44px;border-top:1px solid var(--line)}.grid{display:flex;flex-direction:column;gap:12px;padding:24px 0 40px;max-width:720px;margin:0 auto}
+.card{display:flex;align-items:center;gap:16px;text-align:left;padding:12px}
+.card img{width:96px;height:96px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;flex:0 0 96px}
+.card .in{padding:0;min-width:0}
+.card h2{font-size:18px;margin:4px 0;line-height:1.35;word-break:keep-all;text-wrap:balance}
+.card p{display:none}
+@media(max-width:480px){.card img{width:80px;height:80px;flex-basis:80px}.card h2{font-size:16px}}
+</style></head><body>
 <header class="top"><a class="brand" href="/">빵그라미</a><a class="call" href="tel:05053659999">0505-365-9999</a></header><div class="wrap"><div class="hero"><p class="kicker">STORY</p><h1>빵그라미 소식</h1>
 <p>서울시 강남구 논현동에서 전하는<br>신메뉴와 매장 소식, 글루텐프리 간식 이야기예요.</p></div>
 <div class="grid"><a class="card" href="/story/2026-12-31-nonhyeon-station-late-night-delivery/"><img src="/images/menu-pizza.jpg" alt="논현역 야식 배달, 피자 빵그라미와 미니에그 빵그라미로 든든하게">
